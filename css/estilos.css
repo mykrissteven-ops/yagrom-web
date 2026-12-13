@@ -385,3 +385,4 @@ footer li a:hover{color:var(--ink)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
 .grid2 .sec-head{margin-bottom:0}
 @media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.phero.simple{background:radial-gradient(ellipse 70% 80% at 80% 35%,#173562,transparent 70%),var(--bg)}

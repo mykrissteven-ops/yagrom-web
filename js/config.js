@@ -28,6 +28,10 @@ window.YAGROM_CONFIG = {
     sitio: ""           // POR CONFIRMAR: dominio cuando lo compren (ej. https://yagrom.pe)
   },
 
+  // Equipo (página Nosotros). La sección solo aparece cuando hay al menos una persona.
+  // Ejemplo: { nombre: "Ing. Nombre Apellido", cargo: "Gerente general", pilar: "holdings", foto: "assets/equipo/nombre.jpg" }
+  equipo: [],
+
   // Línea principal de la empresa (WhatsApp y llamadas)
   whatsapp: "906269840",
   codigoPais: "51",

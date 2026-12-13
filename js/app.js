@@ -8,7 +8,6 @@ const ORDEN = ["lab", "store", "academy", "soluciones"];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fono = n => String(n).replace(/(\d{3})(\d{3})(\d{3})/, "$1 $2 $3");
 const wa = msg => `https://wa.me/${C.codigoPais}${C.whatsapp}` + (msg ? `?text=${encodeURIComponent(msg)}` : "");
-const tbd = (v, txt = "Por confirmar") => v ? esc(v) : `<span class="tbd">${txt}</span>`;
 const iso = k => `assets/logos/${k}-isotipo.svg`;
 const corto = k => P[k].nombre.replace("Yagrom ", "");
 const ico = (k, cls = "ico") => IC[k] ? `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>` : "";
@@ -189,14 +188,14 @@ PAGES.nosotros = () => ({
     <div class="values rv">${T.holding.valores.map(([v, d], i) => `<div class="val">${ico(VAL_ICO[i])}<h3>${esc(v)}</h3><p>${esc(d)}</p></div>`).join("")}</div>
   </div></section>
 
-  <section><div class="wrap">
+  ${(C.equipo || []).length ? `<section><div class="wrap">
     <div class="sec-head rv"><span class="kick">Equipo</span><h2>Socios fundadores</h2>
     <p class="lead">Ingenieros de industrias alimentarias de la Universidad Nacional de Juliaca.</p>
-    <p><span class="tbd">Por confirmar: nombres, cargos y fotos reales del equipo</span></p></div>
-    <div class="team rv">
-      ${[["Gerencia General", "holdings"], ["Yagrom Lab", "lab"], ["Yagrom Store", "store"], ["Yagrom Academy", "academy"], ["Yagrom Soluciones", "soluciones"]].map(([r, k]) => `<div class="member"><div class="avatar"><img src="${iso(k)}" alt=""></div><h3>Nombre por confirmar</h3><p class="mute" style="margin:0">${r}</p></div>`).join("")}
     </div>
-  </div></section>
+    <div class="team rv">
+      ${(C.equipo || []).map(m => `<div class="member"><div class="avatar">${m.foto ? `<img src="${esc(m.foto)}" alt="" style="width:100%;height:100%;object-fit:cover">` : `<img src="${iso(m.pilar || "holdings")}" alt="">`}</div><h3>${esc(m.nombre)}</h3><p class="mute" style="margin:0">${esc(m.cargo)}</p></div>`).join("")}
+    </div>
+  </div></section>` : ""}
 
   <section class="band"><div class="wrap">
     <div class="sec-head rv"><span class="kick">Organización</span><h2>Organigrama y flujo de atención</h2>
@@ -272,7 +271,7 @@ const pilarPage = k => () => {
     <section${k === "lab" || k === "store" ? "" : ' class="band"'}><div class="wrap">
       ${mv(p.mision, p.vision, p.horizonte, p.alcance)}
       <div class="rv" style="margin-top:44px">
-        ${red ? `<h3>Síguenos</h3><div class="social">${red}</div>` : `<p class="mute">Redes sociales de ${esc(p.nombre)}: <span class="tbd">próximamente</span></p>`}
+        ${red ? `<h3>Síguenos</h3><div class="social">${red}</div>` : `<p class="mute">Redes sociales de ${esc(p.nombre)}: próximamente.</p>`}
         <h3 style="margin-top:32px">Los otros pilares</h3>
         <div class="otros">${ORDEN.filter(o => o !== k).map(o => `<a class="p-${o}" href="#${o}"><img src="${iso(o)}" alt="">${esc(P[o].nombre)}</a>`).join("")}</div>
       </div>
@@ -288,8 +287,7 @@ PAGES.proyectos = () => ({
   html: `
   <section class="phero simple"><div class="iso-bg"></div><div class="corners"></div><div class="wrap"><div>
     <span class="kick">Portafolio</span><h1 class="metal">Proyectos</h1>
-    <p class="lead">Trabajos de los cuatro pilares. Filtra por área.</p>
-    <p><span class="tbd">Espacios reservados: aquí irán las fotos y descripciones de trabajos reales</span></p>
+    <p class="lead">Lo que fabricamos, equipamos, enseñamos y documentamos en los cuatro pilares. Muy pronto publicaremos aquí nuestros trabajos.</p>
   </div></div></section>
   <section style="padding-top:0"><div class="wrap">
     <div class="filters" role="group" aria-label="Filtrar por pilar">
@@ -297,7 +295,7 @@ PAGES.proyectos = () => ({
       ${ORDEN.map(k => `<button class="p-${k}" aria-pressed="false" data-f="${k}">${esc(corto(k))}</button>`).join("")}
     </div>
     <div class="projs" id="projs">
-      ${T.proyectos.map(([k, t]) => `<article class="proj p-${k} rv" data-k="${k}"><div class="ph"><em>Foto por publicar</em><img src="${iso(k)}" alt=""></div><div class="t"><small>${esc(P[k].nombre)}</small><h3>${esc(t)}</h3></div></article>`).join("")}
+      ${T.proyectos.map(([k, t]) => `<article class="proj p-${k} rv" data-k="${k}"><div class="ph"><em>Próximamente</em><img src="${iso(k)}" alt=""></div><div class="t"><small>${esc(P[k].nombre)}</small><h3>${esc(t)}</h3></div></article>`).join("")}
     </div>
   </div></section>
   ${cta("¿Quieres que tu proyecto esté aquí?", "Cuéntanos tu idea y empecemos.", "Escríbenos por WhatsApp", "Hola Yagrom Holdings, tengo un proyecto.")}`
@@ -340,16 +338,17 @@ PAGES.contacto = () => {
           <h3>Datos de la empresa</h3>
           <dl class="data">
             <dt>Ubicación</dt><dd>${esc(e.ciudad)}, ${esc(e.provincia)}, ${esc(e.region)}</dd>
-            <dt>Dirección</dt><dd>${tbd(e.direccion)}</dd>
-            <dt>Correo</dt><dd>${e.correo ? `<a href="mailto:${esc(e.correo)}">${esc(e.correo)}</a>` : tbd("")}</dd>
-            <dt>RUC</dt><dd>${tbd(e.ruc)}</dd>
-            <dt>Horario</dt><dd>${tbd(e.horario)}</dd>
+            <dt>Atención</dt><dd>WhatsApp ${fono(C.whatsapp)}</dd>
+            ${e.direccion ? `<dt>Dirección</dt><dd>${esc(e.direccion)}</dd>` : ""}
+            ${e.correo ? `<dt>Correo</dt><dd><a href="mailto:${esc(e.correo)}">${esc(e.correo)}</a></dd>` : ""}
+            ${e.ruc ? `<dt>RUC</dt><dd>${esc(e.ruc)}</dd>` : ""}
+            ${e.horario ? `<dt>Horario</dt><dd>${esc(e.horario)}</dd>` : ""}
           </dl>
         </div>
         <div class="card rv">
           <h3>Redes de DAYAMIX 3D</h3>
           <div class="social">${redes("dayamix")}</div>
-          <p style="margin-top:14px;font-size:14px">Las redes de Holdings, Store, Academy y Soluciones: <span class="tbd">próximamente</span></p>
+          <p style="margin-top:14px;font-size:14px">Las redes de Holdings, Store, Academy y Soluciones: próximamente.</p>
         </div>
       </div>
     </div>
@@ -373,7 +372,7 @@ document.getElementById("pie").innerHTML = `
       </ul></div>
     </div>
     <div class="wordmark" aria-hidden="true">YAGROM</div>
-    <div class="legal"><span>© ${new Date().getFullYear()} ${esc(C.empresa.razonSocial || C.empresa.nombre)}. RUC ${C.empresa.ruc ? esc(C.empresa.ruc) : "por confirmar"}</span><span>Juliaca, Puno, Perú · <a href="v1/" style="color:inherit">ver versión anterior</a></span></div>
+    <div class="legal"><span>© ${new Date().getFullYear()} ${esc(C.empresa.razonSocial || C.empresa.nombre)}${C.empresa.ruc ? `. RUC ${esc(C.empresa.ruc)}` : ""}</span><span>Juliaca, Puno, Perú</span></div>
   </div>`;
 
 /* ---------- Comportamiento ---------- */
