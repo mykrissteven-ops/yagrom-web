@@ -7,6 +7,8 @@
 - Íconos de línea para cada servicio (Lucide, licencia ISC, en `js/iconos.js`).
 - Animaciones con GSAP + ScrollTrigger (gratuitas, guardadas en `js/vendor/`). Si no cargan, la web se ve completa sin movimiento.
 - Transición suave entre páginas (View Transitions, función nativa del navegador).
+- Logos nuevos (generados por Kris con Gemini) recortados en hexágono con fondo transparente en `assets/marca/` (normal y `-sm` para menú e íconos). Favicon a partir del logo de Holdings.
+- Fondos isométricos de cada marca en `assets/fondos/` (`-m` = versión liviana para celular). Se mueven lento, reaccionan al mouse y bajan más lento que el texto (paralaje), con destellos de color flotando.
 - La versión anterior sigue disponible en la carpeta `v1/` para comparar.
 
 

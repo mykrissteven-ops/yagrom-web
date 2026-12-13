@@ -8,11 +8,15 @@ const ORDEN = ["lab", "store", "academy", "soluciones"];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fono = n => String(n).replace(/(\d{3})(\d{3})(\d{3})/, "$1 $2 $3");
 const wa = msg => `https://wa.me/${C.codigoPais}${C.whatsapp}` + (msg ? `?text=${encodeURIComponent(msg)}` : "");
-const iso = k => `assets/logos/${k}-isotipo.svg`;
+const iso = k => `assets/marca/${k}.webp`;
+const isoS = k => `assets/marca/${k}-sm.webp`;
+const abs = u => new URL(u, location.href).href;
+/* Fondo animado (imagen isométrica de cada marca): se mueve lento, reacciona al mouse y al desplazamiento */
+const fondo = k => `<div class="bgfx" aria-hidden="true" style="--img:url('${abs(`assets/fondos/${k}${innerWidth < 900 ? "-m" : ""}.webp`)}')"><i></i><div class="motes">${Array.from({length: 14}, (_, i) => `<b style="--x:${(i * 53) % 100}%;--d:${9 + (i * 7) % 9}s;--t:-${(i * 3.1) % 12}s;--s:${4 + (i * 5) % 7}px"></b>`).join("")}</div></div>`;
 const corto = k => P[k].nombre.replace("Yagrom ", "");
 const ico = (k, cls = "ico") => IC[k] ? `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>` : "";
 /* Logo con brillo metálico: la máscara usa la forma del mismo SVG */
-const shiny = (src, alt = "", cls = "") => `<span class="sheen ${cls}" style="--m:url('${new URL(src, location.href).href}')"><img src="${src}" alt="${esc(alt)}"></span>`;
+const shiny = (src, alt = "", cls = "") => `<span class="sheen ${cls}" style="--m:url('${abs(src)}')"><img src="${src}" alt="${esc(alt)}"></span>`;
 
 /* Ícono para cada servicio (mismo orden que en contenido.js) */
 const SVC_ICO = {
@@ -43,7 +47,7 @@ const mv = (m, v, hz, alc) => `
 const cta = (titulo, texto, boton, msg, k = "") => `
   <section class="cta ${k ? "p-" + k : ""}"><div class="wrap">
     <div class="cta-box rv"><div class="iso-bg"></div><div class="corners"></div>
-      <img class="mark" src="${iso(k || "holdings")}" alt="">
+      <img class="mark" src="${isoS(k || "holdings")}" alt="">
       <h2>${titulo}</h2><p class="lead">${texto}</p>
       <a class="btn ${k ? "btn-ac" : "btn-gold"}" href="${wa(msg)}" target="_blank" rel="noopener">${boton}${ico("arrow")}</a>
     </div>
@@ -67,7 +71,7 @@ const heroStage = () => `
       ${TRAZOS.ends.map(([x, y]) => `<circle class="node" cx="${x}" cy="${y}" r="4"/>`).join("")}
       ${TRAZOS.side.map((d, i) => `<circle class="pulse" r="2.4"><animateMotion dur="${2.6 + (i % 3) * .5}s" begin="${1.6 + i * .37}s" repeatCount="indefinite" path="${d}"/></circle>`).join("")}
     </svg>
-    <span class="core float" id="core">${shiny(iso("holdings"), "Isotipo de Yagrom Holdings: una Y dentro de un cubo isométrico")}</span>
+    <span class="core float" id="core">${shiny(iso("holdings"), "Isotipo de Yagrom Holdings: cubo isométrico entrelazado en oro y plata dentro de un hexágono")}</span>
     ${ORDEN.map((k, i) => `<a class="orb o${i + 1} p-${k}" href="#${k}">${shiny(iso(k))}<span>${esc(corto(k))}</span></a>`).join("")}
   </div>`;
 
@@ -82,7 +86,7 @@ const ticker = () => {
 const panel = (k, i) => {
   const p = P[k];
   return `
-  <article class="panel p-${k}">
+  <article class="panel p-${k}" style="--bg:url('${abs(`assets/fondos/${k}-m.webp`)}')">
     <div>
       <div class="num">0${i + 1} de 04 · ${esc(p.area)}</div>
       <h3>${esc(p.nombre)}</h3>
@@ -101,7 +105,7 @@ const totalSvc = ORDEN.reduce((n, k) => n + P[k].servicios.length, 0);
 PAGES.inicio = () => ({
   title: "Yagrom Holdings · Impresión 3D, instrumentación, cursos y asesoría en Juliaca, Puno",
   html: `
-  <section class="hero" id="hero"><div class="iso-bg"></div><div class="wrap">
+  <section class="hero" id="hero">${fondo("holdings")}<div class="wrap">
     <div>
       <span class="loc h-in">${ico("pin")}Juliaca, San Román, Puno</span>
       <h1 class="metal h-in">Tecnología que se aprende, se crea y se resuelve</h1>
@@ -173,7 +177,7 @@ PAGES.inicio = () => ({
 PAGES.nosotros = () => ({
   title: "Nosotros · Yagrom Holdings, Juliaca",
   html: `
-  <section class="phero"><div class="iso-bg"></div><div class="corners"></div><div class="wrap">
+  <section class="phero">${fondo("holdings")}<div class="corners"></div><div class="wrap">
     <div><span class="kick">Nosotros</span>
     <h1 class="metal">Ingeniería aplicada, hecha en Juliaca</h1>
     <p class="lead">${esc(T.holding.quienes)}</p>
@@ -249,7 +253,7 @@ const pilarPage = k => () => {
   return {
     title: p.seoTitulo, desc: p.seoDesc, cls: `p-${k}`,
     html: `
-    <section class="phero"><div class="iso-bg"></div><div class="corners"></div><div class="wrap">
+    <section class="phero">${fondo(k)}<div class="corners"></div><div class="wrap">
       <div>
         <span class="kick">${esc(p.nombre)}: ${esc(p.area.toLowerCase())}</span>
         <h1 class="metal">${esc(p.titular)}</h1>
@@ -273,7 +277,7 @@ const pilarPage = k => () => {
       <div class="rv" style="margin-top:44px">
         ${red ? `<h3>Síguenos</h3><div class="social">${red}</div>` : `<p class="mute">Redes sociales de ${esc(p.nombre)}: próximamente.</p>`}
         <h3 style="margin-top:32px">Los otros pilares</h3>
-        <div class="otros">${ORDEN.filter(o => o !== k).map(o => `<a class="p-${o}" href="#${o}"><img src="${iso(o)}" alt="">${esc(P[o].nombre)}</a>`).join("")}</div>
+        <div class="otros">${ORDEN.filter(o => o !== k).map(o => `<a class="p-${o}" href="#${o}"><img src="${isoS(o)}" alt="">${esc(P[o].nombre)}</a>`).join("")}</div>
       </div>
     </div></section>
 
@@ -285,7 +289,7 @@ ORDEN.forEach(k => PAGES[k] = pilarPage(k));
 PAGES.proyectos = () => ({
   title: "Proyectos · Yagrom Holdings",
   html: `
-  <section class="phero simple"><div class="iso-bg"></div><div class="corners"></div><div class="wrap"><div>
+  <section class="phero simple">${fondo("holdings")}<div class="corners"></div><div class="wrap"><div>
     <span class="kick">Portafolio</span><h1 class="metal">Proyectos</h1>
     <p class="lead">Lo que fabricamos, equipamos, enseñamos y documentamos en los cuatro pilares. Muy pronto publicaremos aquí nuestros trabajos.</p>
   </div></div></section>
@@ -295,7 +299,7 @@ PAGES.proyectos = () => ({
       ${ORDEN.map(k => `<button class="p-${k}" aria-pressed="false" data-f="${k}">${esc(corto(k))}</button>`).join("")}
     </div>
     <div class="projs" id="projs">
-      ${T.proyectos.map(([k, t]) => `<article class="proj p-${k} rv" data-k="${k}"><div class="ph"><em>Próximamente</em><img src="${iso(k)}" alt=""></div><div class="t"><small>${esc(P[k].nombre)}</small><h3>${esc(t)}</h3></div></article>`).join("")}
+      ${T.proyectos.map(([k, t]) => `<article class="proj p-${k} rv" data-k="${k}"><div class="ph"><em>Próximamente</em><img src="${isoS(k)}" alt=""></div><div class="t"><small>${esc(P[k].nombre)}</small><h3>${esc(t)}</h3></div></article>`).join("")}
     </div>
   </div></section>
   ${cta("¿Quieres que tu proyecto esté aquí?", "Cuéntanos tu idea y empecemos.", "Escríbenos por WhatsApp", "Hola Yagrom Holdings, tengo un proyecto.")}`
@@ -306,7 +310,7 @@ PAGES.contacto = () => {
   return {
     title: "Contacto · Yagrom Holdings, Juliaca, Puno",
     html: `
-  <section class="phero simple"><div class="iso-bg"></div><div class="corners"></div><div class="wrap"><div>
+  <section class="phero simple">${fondo("holdings")}<div class="corners"></div><div class="wrap"><div>
     <span class="kick">Contacto</span><h1 class="metal">Conversemos</h1>
     <p class="lead">Escríbenos y te derivamos al pilar indicado. La forma más rápida es WhatsApp.</p>
   </div></div></section>
@@ -360,7 +364,7 @@ PAGES.contacto = () => {
 document.getElementById("pie").innerHTML = `
   <div class="wrap">
     <div class="fgrid">
-      <div><img src="assets/logos/holdings-horizontal.svg" alt="Yagrom Holdings" style="height:60px;width:auto;margin-bottom:16px">
+      <div><div class="brand foot"><img src="${isoS("holdings")}" alt="" width="52" height="60"><span class="bt"><b>YAGROM</b><small>HOLDINGS</small></span></div>
         <p class="mute">${esc(C.empresa.lema)}.<br>${esc(C.empresa.ciudad)}, ${esc(C.empresa.region)}, ${esc(C.empresa.pais)}.</p></div>
       <div><h4>Pilares</h4><ul>${ORDEN.map(k => `<li><a href="#${k}">${esc(P[k].nombre)}</a></li>`).join("")}</ul></div>
       <div><h4>Corporación</h4><ul><li><a href="#nosotros">Nosotros</a></li><li><a href="#proyectos">Proyectos</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
@@ -494,6 +498,10 @@ function animate(id) {
   const rail = main.querySelector(".rail b");
   if (rail) G.fromTo(rail, {scaleX: 0}, {scaleX: 1, ease: "none", scrollTrigger: {trigger: ".ruta", start: "top 75%", end: "bottom 55%", scrub: true}});
 
+  /* Fondo: baja más lento que el contenido (paralaje) */
+  const bg = main.querySelector(".bgfx");
+  if (bg) G.to(bg, {yPercent: 22, ease: "none", scrollTrigger: {trigger: bg.parentElement, start: "top top", end: "bottom top", scrub: true}});
+
   /* Isotipo de las páginas de pilar: leve giro al bajar */
   const art = main.querySelector(".phero .art");
   if (art) G.to(art, {yPercent: 14, ease: "none", scrollTrigger: {trigger: ".phero", start: "top top", end: "bottom top", scrub: true}});
@@ -541,6 +549,13 @@ main.addEventListener("click", async e => {
     if (ST) ST.refresh();
   }
 });
+
+/* Paralaje de los fondos con el mouse */
+addEventListener("pointermove", e => {
+  if (e.pointerType !== "mouse" || reduce) return;
+  document.documentElement.style.setProperty("--px", (e.clientX / innerWidth - .5).toFixed(3));
+  document.documentElement.style.setProperty("--py", (e.clientY / innerHeight - .5).toFixed(3));
+}, {passive: true});
 
 /* Luz dorada que sigue al cursor en la portada */
 main.addEventListener("pointermove", e => {
