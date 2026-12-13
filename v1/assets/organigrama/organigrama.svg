@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 988" font-family="Montserrat, 'Segoe UI', Arial, sans-serif" role="img" aria-label="Organigrama de Yagrom Holdings: Junta General, Gerencia General, staff de Calidad e I+D, áreas de apoyo compartidas y cuatro pilares de negocio"><style>@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;display=swap");</style><rect width="1440" height="988" fill="#0F2240"/><g class="u" data-id="junta" tabindex="0" role="button" aria-label="Junta General de Accionistas">
+<rect x="560.0" y="118" width="320" height="62" rx="12" fill="#132A4C" stroke="#C3CAD6" stroke-width="1.4"/>
+<path d="M560.0 130 a12 12 0 0 1 12 -12 h296 a12 12 0 0 1 12 12 v50 h-320 z" fill="#FFFFFF" fill-opacity="0.05"/>
+<text x="578.0" y="144" font-size="17" font-weight="700" fill="#F2F4F8" text-anchor="start" >Junta General de Accionistas</text>
+<circle cx="583.0" cy="160" r="5" fill="#D4AF37"/>
+<text x="594.0" y="164" font-size="12" font-weight="500" fill="#C3CAD6" text-anchor="start" >Socios fundadores</text>
+</g>
+<line x1="720.0" y1="180" x2="720.0" y2="210" stroke="#5D6F8F" stroke-width="1.8"/>
+<g class="u" data-id="gg" tabindex="0" role="button" aria-label="Gerencia General">
+<rect x="545.0" y="210" width="350" height="62" rx="12" fill="#132A4C" stroke="#D4AF37" stroke-width="2.2"/>
+<path d="M545.0 222 a12 12 0 0 1 12 -12 h326 a12 12 0 0 1 12 12 v50 h-350 z" fill="#D4AF37" fill-opacity="0.16"/>
+<text x="563.0" y="236" font-size="17" font-weight="700" fill="#F2F4F8" text-anchor="start" >Gerencia General</text>
+<circle cx="568.0" cy="252" r="5" fill="#D4AF37"/>
+<text x="579.0" y="256" font-size="12" font-weight="500" fill="#C3CAD6" text-anchor="start" >Gerente General (CEO)</text>
+</g>
+<g class="u" data-id="cal" tabindex="0" role="button" aria-label="Gestión de Calidad y Procesos">
+<rect x="130" y="322" width="340" height="82" rx="12" fill="#132A4C" stroke="#C3CAD6" stroke-width="1.4"/>
+<path d="M130 334 a12 12 0 0 1 12 -12 h316 a12 12 0 0 1 12 12 v70 h-340 z" fill="#FFFFFF" fill-opacity="0.05"/>
+<text x="148" y="348" font-size="17" font-weight="700" fill="#F2F4F8" text-anchor="start" >Gestión de Calidad y Procesos</text>
+<circle cx="153" cy="364" r="5" fill="#D4AF37"/>
+<text x="164" y="368" font-size="12" font-weight="500" fill="#C3CAD6" text-anchor="start" >Responsable de Calidad</text>
+<text x="148" y="388" font-size="11.5" font-weight="400" fill="#9AA6BA" text-anchor="start" font-style="italic">BPM, HACCP y mejora continua interna</text>
+</g>
+<g class="u fut" data-id="id" tabindex="0" role="button" aria-label="Investigación Aplicada (I+D)">
+<rect x="970" y="322" width="340" height="82" rx="12" fill="#132A4C" stroke="#C3CAD6" stroke-width="1.4" stroke-dasharray="7 5"/>
+<path d="M970 334 a12 12 0 0 1 12 -12 h316 a12 12 0 0 1 12 12 v70 h-340 z" fill="#FFFFFF" fill-opacity="0.05"/>
+<text x="988" y="348" font-size="17" font-weight="700" fill="#F2F4F8" text-anchor="start" >Investigación Aplicada (I+D)</text>
+<circle cx="993" cy="364" r="4.6" fill="none" stroke="#C3CAD6" stroke-width="1.4" stroke-dasharray="2.4 2"/>
+<text x="1004" y="368" font-size="12" font-weight="500" fill="#C3CAD6" text-anchor="start" >Coordinador de I+D</text>
+<text x="988" y="388" font-size="11.5" font-weight="400" fill="#9AA6BA" text-anchor="start" font-style="italic">Proyectos con UNAJ y nuevos productos</text>
+</g>
+<line x1="470" y1="363.0" x2="720.0" y2="363.0" stroke="#5D6F8F" stroke-width="1.8" stroke-dasharray="6 5"/>
+<line x1="720.0" y1="363.0" x2="970" y2="363.0" stroke="#5D6F8F" stroke-width="1.8" stroke-dasharray="6 5"/>
+<text x="706.0" y="355.0" font-size="11" font-weight="600" fill="#9AA6BA" text-anchor="end" >Staff (asesoría)</text>
+<text x="160" y="456" font-size="12.5" font-weight="700" fill="#D4AF37" text-anchor="start" >Áreas de apoyo · servicios compartidos para los cuatro pilares</text>
+<g class="u" data-id="adm" tabindex="0" role="button" aria-label="Administración y Finanzas">
+<rect x="160" y="470" width="420" height="164" rx="12" fill="#132A4C" stroke="#C3CAD6" stroke-width="1.4"/>
+<path d="M160 482 a12 12 0 0 1 12 -12 h396 a12 12 0 0 1 12 12 v50 h-420 z" fill="#FFFFFF" fill-opacity="0.05"/>
+<text x="178" y="496" font-size="17" font-weight="700" fill="#F2F4F8" text-anchor="start" >Administración y Finanzas</text>
+<circle cx="183" cy="512" r="5" fill="#D4AF37"/>
+<text x="194" y="516" font-size="12" font-weight="500" fill="#C3CAD6" text-anchor="start" >Jefe de Administración y Finanzas</text>
+<line x1="174" y1="532" x2="566" y2="532" stroke="#C3CAD6" stroke-opacity="0.35"/>
+<g class="r">
+<rect x="178.5" y="548.5" width="9" height="9" rx="1.5" fill="none" stroke="#C3CAD6" stroke-width="1.4" transform="rotate(45 183 553)"/>
+<text x="194" y="557" font-size="12.5" font-weight="500" fill="#F2F4F8" text-anchor="start" >Contabilidad y tributos</text>
+<text x="564" y="557" font-size="12" font-weight="600" fill="#9AA6BA" text-anchor="end" >×1</text>
+</g>
+<g class="r fut">
+<circle cx="183" cy="583" r="4.6" fill="none" stroke="#C3CAD6" stroke-width="1.4" stroke-dasharray="2.4 2"/>
+<text x="194" y="587" font-size="12.5" font-weight="500" fill="#F2F4F8" text-anchor="start" >Asistente administrativo</text>
+<text x="564" y="587" font-size="12" font-weight="600" fill="#9AA6BA" text-anchor="end" >×1</text>
+</g>
+<g class="r fut">
+<circle cx="183" cy="613" r="4.6" fill="none" stroke="#C3CAD6" stroke-width="1.4" stroke-dasharray="2.4 2"/>
+<text x="194" y="617" font-size="12.5" font-weight="500" fill="#F2F4F8" text-anchor="start" >Almacén y despacho</text>
+<text x="564" y="617" font-size="12" font-weight="600" fill="#9AA6BA" text-anchor="end" >×1</text>
+</g>
+</g>
+<g class="u" data-id="com" tabindex="0" role="button" aria-label="Comercial y Marketing">
+<rect x="860" y="470" width="420" height="164" rx="12" fill="#132A4C" stroke="#C3CAD6" stroke-width="1.4"/>
+<path d="M860 482 a12 12 0 0 1 12 -12 h396 a12 12 0 0 1 12 12 v50 h-420 z" fill="#FFFFFF" fill-opacity="0.05"/>
+<text x="878" y="496" font-size="17" font-weight="700" fill="#F2F4F8" text-anchor="start" >Comercial y Marketing</text>
+<circle cx="883" cy="512" r="5" fill="#D4AF37"/>
+<text x="894" y="516" font-size="12" font-weight="500" fill="#C3CAD6" text-anchor="start" >Jefe Comercial y de Marketing</text>
+<line x1="874" y1="532" x2="1266" y2="532" stroke="#C3CAD6" stroke-opacity="0.35"/>
+<g class="r">
+<circle cx="883" cy="553" r="5" fill="#D4AF37"/>
+<text x="894" y="557" font-size="12.5" font-weight="500" fill="#F2F4F8" text-anchor="start" >Atención WhatsApp y CRM</text>
+<text x="1264" y="557" font-size="12" font-weight="600" fill="#9AA6BA" text-anchor="end" >×1</text>
+</g>
+<g class="r fut">
+<circle cx="883" cy="583" r="4.6" fill="none" stroke="#C3CAD6" stroke-width="1.4" stroke-dasharray="2.4 2"/>
+<text x="894" y="587" font-size="12.5" font-weight="500" fill="#F2F4F8" text-anchor="start" >Marketing digital y contenido</text>
+<text x="1264" y="587" font-size="12" font-weight="600" fill="#9AA6BA" text-anchor="end" >×1</text>
+</g>
+<g class="r fut">
+<circle cx="883" cy="613" r="4.6" fill="none" stroke="#C3CAD6" stroke-width="1.4" stroke-dasharray="2.4 2"/>
+<text x="894" y="617" font-size="12.5" font-weight="500" fill="#F2F4F8" text-anchor="start" >Asesores comerciales</text>
+<text x="1264" y="617" font-size="12" font-weight="600" fill="#9AA6BA" text-anchor="end" >×2</text>
+</g>
+</g>
+<line x1="580" y1="501" x2="860" y2="501" stroke="#5D6F8F" stroke-width="1.8"/>
+<text x="35.0" y="670" font-size="12.5" font-weight="700" fill="#D4AF37" text-anchor="start" >Unidades de negocio · línea</text>
+<line x1="198.0" y1="684" x2="1242.0" y2="684" stroke="#5D6F8F" stroke-width="1.8"/>
+<line x1="198.0" y1="684" x2="198.0" y2="714" stroke="#5D6F8F" stroke-width="1.8"/>
+<g class="u" data-id="lab" tabindex="0" role="button" aria-label="Yagrom Lab">
+<rect x="35.0" y="714" width="326" height="150" rx="12" fill="#132A4C" stroke="#F28C28" stroke-width="1.4"/>
+<path d="M35.0 726 a12 12 0 0 1 12 -12 h302 a12 12 0 0 1 12 12 v66 h-326 z" fill="#F28C28" fill-opacity="0.16"/>
+<text x="53.0" y="740" font-size="17" font-weight="700" fill="#F2F4F8" text-anchor="start" >Yagrom Lab</text>
+<text x="53.0" y="760" font-size="11.5" font-weight="600" fill="#F28C28" text-anchor="start" >Fabricación digital · DAYAMIX 3D</text>
+<circle cx="58.0" cy="776" r="5" fill="#D4AF37"/>
+<text x="69.0" y="780" font-size="12" font-weight="500" fill="#C3CAD6" text-anchor="start" >Jefe de Prototipado y Fabricación</text>
+<line x1="49.0" y1="792" x2="347.0" y2="792" stroke="#F28C28" stroke-opacity="0.35"/>
+<g class="r">
+<circle cx="58.0" cy="813" r="5" fill="#D4AF37"/>
+<text x="69.0" y="817" font-size="12.5" font-weight="500" fill="#F2F4F8" text-anchor="start" >Diseñador CAD / 3D</text>
+<text x="345.0" y="817" font-size="12" font-weight="600" fill="#9AA6BA" text-anchor="end" >×1</text>
+</g>
+<g class="r">
+<circle cx="58.0" cy="843" r="5" fill="#D4AF37"/>
+<text x="69.0" y="847" font-size="12.5" font-weight="500" fill="#F2F4F8" text-anchor="start" >Técnicos de impresión 3D</text>
+<text x="345.0" y="847" font-size="12" font-weight="600" fill="#9AA6BA" text-anchor="end" >×2</text>
+</g>
+</g>
+<line x1="546.0" y1="684" x2="546.0" y2="714" stroke="#5D6F8F" stroke-width="1.8"/>
+<g class="u" data-id="store" tabindex="0" role="button" aria-label="Yagrom Store">
+<rect x="383.0" y="714" width="326" height="150" rx="12" fill="#132A4C" stroke="#3C9BFF" stroke-width="1.4"/>
+<path d="M383.0 726 a12 12 0 0 1 12 -12 h302 a12 12 0 0 1 12 12 v66 h-326 z" fill="#3C9BFF" fill-opacity="0.16"/>
+<text x="401.0" y="740" font-size="17" font-weight="700" fill="#F2F4F8" text-anchor="start" >Yagrom Store</text>
+<text x="401.0" y="760" font-size="11.5" font-weight="600" fill="#3C9BFF" text-anchor="start" >Equipamiento e instrumentación</text>
+<circle cx="406.0" cy="776" r="5" fill="#D4AF37"/>
+<text x="417.0" y="780" font-size="12" font-weight="500" fill="#C3CAD6" text-anchor="start" >Jefe de Equipamiento e Instrumentación</text>
+<line x1="397.0" y1="792" x2="695.0" y2="792" stroke="#3C9BFF" stroke-opacity="0.35"/>
+<g class="r fut">
+<circle cx="406.0" cy="813" r="4.6" fill="none" stroke="#C3CAD6" stroke-width="1.4" stroke-dasharray="2.4 2"/>
+<text x="417.0" y="817" font-size="12.5" font-weight="500" fill="#F2F4F8" text-anchor="start" >Asesor técnico de ventas</text>
+<text x="693.0" y="817" font-size="12" font-weight="600" fill="#9AA6BA" text-anchor="end" >×1</text>
+</g>
+<g class="r fut">
+<circle cx="406.0" cy="843" r="4.6" fill="none" stroke="#C3CAD6" stroke-width="1.4" stroke-dasharray="2.4 2"/>
+<text x="417.0" y="847" font-size="12.5" font-weight="500" fill="#F2F4F8" text-anchor="start" >Técnico en instrumentación</text>
+<text x="693.0" y="847" font-size="12" font-weight="600" fill="#9AA6BA" text-anchor="end" >×1</text>
+</g>
+</g>
+<line x1="894.0" y1="684" x2="894.0" y2="714" stroke="#5D6F8F" stroke-width="1.8"/>
+<g class="u" data-id="academy" tabindex="0" role="button" aria-label="Yagrom Academy">
+<rect x="731.0" y="714" width="326" height="150" rx="12" fill="#132A4C" stroke="#2EBD6B" stroke-width="1.4"/>
+<path d="M731.0 726 a12 12 0 0 1 12 -12 h302 a12 12 0 0 1 12 12 v66 h-326 z" fill="#2EBD6B" fill-opacity="0.16"/>
+<text x="749.0" y="740" font-size="17" font-weight="700" fill="#F2F4F8" text-anchor="start" >Yagrom Academy</text>
+<text x="749.0" y="760" font-size="11.5" font-weight="600" fill="#2EBD6B" text-anchor="start" >Formación aplicada</text>
+<circle cx="754.0" cy="776" r="5" fill="#D4AF37"/>
+<text x="765.0" y="780" font-size="12" font-weight="500" fill="#C3CAD6" text-anchor="start" >Coordinador Académico</text>
+<line x1="745.0" y1="792" x2="1043.0" y2="792" stroke="#2EBD6B" stroke-opacity="0.35"/>
+<g class="r">
+<rect x="749.5" y="808.5" width="9" height="9" rx="1.5" fill="none" stroke="#C3CAD6" stroke-width="1.4" transform="rotate(45 754.0 813)"/>
+<text x="765.0" y="817" font-size="12.5" font-weight="500" fill="#F2F4F8" text-anchor="start" >Instructores por curso</text>
+<text x="1041.0" y="817" font-size="12" font-weight="600" fill="#9AA6BA" text-anchor="end" >×3</text>
+</g>
+<g class="r fut">
+<circle cx="754.0" cy="843" r="4.6" fill="none" stroke="#C3CAD6" stroke-width="1.4" stroke-dasharray="2.4 2"/>
+<text x="765.0" y="847" font-size="12.5" font-weight="500" fill="#F2F4F8" text-anchor="start" >Asistente académico</text>
+<text x="1041.0" y="847" font-size="12" font-weight="600" fill="#9AA6BA" text-anchor="end" >×1</text>
+</g>
+</g>
+<line x1="1242.0" y1="684" x2="1242.0" y2="714" stroke="#5D6F8F" stroke-width="1.8"/>
+<g class="u" data-id="sol" tabindex="0" role="button" aria-label="Yagrom Soluciones">
+<rect x="1079.0" y="714" width="326" height="180" rx="12" fill="#132A4C" stroke="#A57BFF" stroke-width="1.4"/>
+<path d="M1079.0 726 a12 12 0 0 1 12 -12 h302 a12 12 0 0 1 12 12 v66 h-326 z" fill="#A57BFF" fill-opacity="0.16"/>
+<text x="1097.0" y="740" font-size="17" font-weight="700" fill="#F2F4F8" text-anchor="start" >Yagrom Soluciones</text>
+<text x="1097.0" y="760" font-size="11.5" font-weight="600" fill="#A57BFF" text-anchor="start" >Asesoría y consultoría</text>
+<circle cx="1102.0" cy="776" r="5" fill="#D4AF37"/>
+<text x="1113.0" y="780" font-size="12" font-weight="500" fill="#C3CAD6" text-anchor="start" >Jefe de Asesoría y Consultoría</text>
+<line x1="1093.0" y1="792" x2="1391.0" y2="792" stroke="#A57BFF" stroke-opacity="0.35"/>
+<g class="r">
+<circle cx="1102.0" cy="813" r="5" fill="#D4AF37"/>
+<text x="1113.0" y="817" font-size="12.5" font-weight="500" fill="#F2F4F8" text-anchor="start" >Consultor en inocuidad</text>
+<text x="1389.0" y="817" font-size="12" font-weight="600" fill="#9AA6BA" text-anchor="end" >×1</text>
+</g>
+<g class="r">
+<circle cx="1102.0" cy="843" r="5" fill="#D4AF37"/>
+<text x="1113.0" y="847" font-size="12.5" font-weight="500" fill="#F2F4F8" text-anchor="start" >Asesores de investigación</text>
+<text x="1389.0" y="847" font-size="12" font-weight="600" fill="#9AA6BA" text-anchor="end" >×2</text>
+</g>
+<g class="r fut">
+<circle cx="1102.0" cy="873" r="4.6" fill="none" stroke="#C3CAD6" stroke-width="1.4" stroke-dasharray="2.4 2"/>
+<text x="1113.0" y="877" font-size="12.5" font-weight="500" fill="#F2F4F8" text-anchor="start" >Diseño y desarrollo digital</text>
+<text x="1389.0" y="877" font-size="12" font-weight="600" fill="#9AA6BA" text-anchor="end" >×1</text>
+</g>
+</g>
+<line x1="720.0" y1="272" x2="720.0" y2="684" stroke="#5D6F8F" stroke-width="1.8"/><image href="data:image/webp;base64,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" x="40" y="22" width="70" height="75"/><text x="126" y="56" font-size="28" font-weight="800" fill="#F2F4F8" text-anchor="start" >Yagrom Holdings · Organigrama</text><text x="126" y="84" font-size="14" font-weight="500" fill="#C3CAD6" text-anchor="start" >Tecnología que se aprende, se crea y se resuelve · Juliaca, Puno</text><circle cx="46" cy="928" r="5" fill="#D4AF37"/>
+<text x="58" y="932" font-size="12" font-weight="500" fill="#C3CAD6" text-anchor="start" >Lo cubren hoy los socios fundadores</text>
+<circle cx="346.5" cy="928" r="4.6" fill="none" stroke="#C3CAD6" stroke-width="1.4" stroke-dasharray="2.4 2"/>
+<text x="358.5" y="932" font-size="12" font-weight="500" fill="#C3CAD6" text-anchor="start" >Puesto futuro, por contratar</text>
+<rect x="592.8" y="923.5" width="9" height="9" rx="1.5" fill="none" stroke="#C3CAD6" stroke-width="1.4" transform="rotate(45 597.3 928)"/>
+<text x="609.3" y="932" font-size="12" font-weight="500" fill="#C3CAD6" text-anchor="start" >Externo o por honorarios</text>
+<text x="813.6999999999999" y="932" font-size="12" font-weight="500" fill="#9AA6BA" text-anchor="start" >×n = plazas meta 2030</text><text x="40" y="962" font-size="12" font-weight="500" fill="#9AA6BA" text-anchor="start" >24 roles definidos · hoy 13 los cubren los socios fundadores · meta 2030: 25 plazas en planilla y 4 externos. Un rol no es una persona: una persona puede cubrir varios roles.</text></svg>

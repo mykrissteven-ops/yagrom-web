@@ -1,4 +1,14 @@
-# Web de Yagrom Holdings · versión 1
+# Web de Yagrom Holdings · versión 2 (rediseño visual)
+
+## Qué cambió en la v2 (diciembre 2026)
+- Portada con trazos de circuito dorados animados que conectan el isotipo con los cuatro pilares.
+- Logos con brillo metálico que los recorre (efecto CSS con máscara, sin imágenes extra).
+- Pilares en paneles grandes que se desplazan de lado al bajar (solo en computadoras; en celular se apilan).
+- Íconos de línea para cada servicio (Lucide, licencia ISC, en `js/iconos.js`).
+- Animaciones con GSAP + ScrollTrigger (gratuitas, guardadas en `js/vendor/`). Si no cargan, la web se ve completa sin movimiento.
+- Transición suave entre páginas (View Transitions, función nativa del navegador).
+- La versión anterior sigue disponible en la carpeta `v1/` para comparar.
+
 
 ## Cómo verla en tu computadora
 Abre la carpeta `web` en Visual Studio Code y usa la extensión "Live Server",

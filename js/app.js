@@ -1,16 +1,30 @@
-/* Yagrom Holdings · lógica del sitio
+/* Yagrom Holdings · lógica del sitio (v2)
    Arma cada página a partir de config.js y contenido.js.
-   Rutas: #inicio #nosotros #lab #store #academy #soluciones #proyectos #contacto */
+   Rutas: #inicio #nosotros #lab #store #academy #soluciones #proyectos #contacto
+   Animaciones: GSAP + ScrollTrigger (js/vendor). Si no cargan, todo se ve igual pero sin movimiento. */
 {
-const C = window.YAGROM_CONFIG, T = window.YAGROM_CONTENIDO, P = T.pilares;
+const C = window.YAGROM_CONFIG, T = window.YAGROM_CONTENIDO, P = T.pilares, IC = window.YAGROM_ICONOS || {};
 const ORDEN = ["lab", "store", "academy", "soluciones"];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fono = n => String(n).replace(/(\d{3})(\d{3})(\d{3})/, "$1 $2 $3");
 const wa = msg => `https://wa.me/${C.codigoPais}${C.whatsapp}` + (msg ? `?text=${encodeURIComponent(msg)}` : "");
 const tbd = (v, txt = "Por confirmar") => v ? esc(v) : `<span class="tbd">${txt}</span>`;
 const iso = k => `assets/logos/${k}-isotipo.svg`;
+const corto = k => P[k].nombre.replace("Yagrom ", "");
+const ico = (k, cls = "ico") => IC[k] ? `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>` : "";
+/* Logo con brillo metálico: la máscara usa la forma del mismo SVG */
+const shiny = (src, alt = "", cls = "") => `<span class="sheen ${cls}" style="--m:url('${new URL(src, location.href).href}')"><img src="${src}" alt="${esc(alt)}"></span>`;
 
-const ICON = {
+/* Ícono para cada servicio (mismo orden que en contenido.js) */
+const SVC_ICO = {
+  lab: ["cad", "printer", "box", "wrench", "package", "gift"],
+  store: ["camera", "palette", "scan", "circuit", "kit"],
+  academy: ["milk", "soda", "flask", "badge", "cpu", "chart"],
+  soluciones: ["micro", "grad", "bars", "file", "shield", "clip", "landmark", "present", "sheet"]
+};
+const VAL_ICO = ["cal", "ruler", "hand", "book", "scale"];
+
+const SOCIAL = {
   instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>',
   facebook: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/></svg>',
   tiktok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 3c.4 2.4 1.9 4 4.5 4.2v3.4a8 8 0 0 1-4.4-1.4v6.6A5.8 5.8 0 1 1 10.3 10v3.5a2.4 2.4 0 1 0 2.4 2.3V3H16z"/></svg>',
@@ -18,94 +32,139 @@ const ICON = {
 };
 const NOMBRE_RED = {instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok", linkedin: "LinkedIn"};
 const redes = k => Object.entries(C.redes[k] || {}).filter(([, u]) => u)
-  .map(([r, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${ICON[r] || ""}${NOMBRE_RED[r] || r}</a>`).join("");
+  .map(([r, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${SOCIAL[r] || ""}${NOMBRE_RED[r] || r}</a>`).join("");
 
 /* ---------- Bloques reutilizables ---------- */
 const mv = (m, v, hz, alc) => `
-  <div class="grid g2">
-    <div class="mv rv"><h3>Misión</h3><p>${esc(m)}</p></div>
-    <div class="mv rv"><h3>Visión</h3><p>${esc(v)}</p>${hz ? `<span class="hz">Meta ${hz} · ${esc(alc)}</span>` : ""}</div>
+  <div class="mv rv">
+    <div><h3>Misión</h3><p>${esc(m)}</p></div>
+    <div><h3>Visión</h3><p>${esc(v)}</p>${hz ? `<span class="hz">Meta ${hz}: ${esc(alc)}</span>` : ""}</div>
   </div>`;
 
-const cta = (titulo, texto, boton, msg, cls = "btn-gold") => `
-  <section class="cta"><div class="wrap rv">
-    <h2>${titulo}</h2><p class="lead">${texto}</p>
-    <a class="btn ${cls}" href="${wa(msg)}" target="_blank" rel="noopener">${boton}</a>
+const cta = (titulo, texto, boton, msg, k = "") => `
+  <section class="cta ${k ? "p-" + k : ""}"><div class="wrap">
+    <div class="cta-box rv"><div class="iso-bg"></div><div class="corners"></div>
+      <img class="mark" src="${iso(k || "holdings")}" alt="">
+      <h2>${titulo}</h2><p class="lead">${texto}</p>
+      <a class="btn ${k ? "btn-ac" : "btn-gold"}" href="${wa(msg)}" target="_blank" rel="noopener">${boton}${ico("arrow")}</a>
+    </div>
   </div></section>`;
 
-const pcard = k => `
-  <a class="pcard p-${k} rv" href="#${k}">
-    <img src="${iso(k)}" alt="" width="72" height="80">
-    <span class="area">${esc(P[k].area)}</span>
-    <h3>${esc(P[k].nombre)}</h3>
-    <p>${esc(P[k].frase)}</p>
-    <span class="go">Ver ${esc(P[k].nombre.replace("Yagrom ", ""))} →</span>
-  </a>`;
+/* Trazos de circuito de la portada (viewBox 600×600). Salen de los vértices del hexágono hacia cada pilar. */
+const TRAZOS = {
+  main: ["M300 176V112", "M414 300H462L492 283", "M300 426V478", "M186 300H138L108 283"],
+  side: ["M262 198V150L230 132V74", "M338 198V150L370 132V74", "M408 238L440 220H500", "M408 362L450 386H522",
+         "M262 404V450L230 468V528", "M338 404V450L370 468V528", "M192 238L160 220H100", "M192 362L150 386H78"],
+  ends: [[230, 74], [370, 74], [500, 220], [522, 386], [230, 528], [370, 528], [100, 220], [78, 386]],
+  faint: ["M-40 120H120L160 97H250", "M640 480H480L440 503H360", "M40 640V560L80 537", "M560 -40V40L520 63", "M-40 470H40L70 452", "M640 130H560L530 113"]
+};
+const heroStage = () => `
+  <div class="stage" id="stage">
+    <svg class="traces" viewBox="0 0 600 600" aria-hidden="true">
+      <defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4C4"/><stop offset=".5" stop-color="#D4AF37"/><stop offset="1" stop-color="#9C7718"/></linearGradient></defs>
+      ${TRAZOS.faint.map(d => `<path class="faint" d="${d}"/>`).join("")}
+      ${TRAZOS.side.map(d => `<path class="tr" d="${d}"/>`).join("")}
+      ${TRAZOS.main.map((d, i) => `<path class="tr" id="tm${i}" d="${d}"/>`).join("")}
+      ${TRAZOS.ends.map(([x, y]) => `<circle class="node" cx="${x}" cy="${y}" r="4"/>`).join("")}
+      ${TRAZOS.side.map((d, i) => `<circle class="pulse" r="2.4"><animateMotion dur="${2.6 + (i % 3) * .5}s" begin="${1.6 + i * .37}s" repeatCount="indefinite" path="${d}"/></circle>`).join("")}
+    </svg>
+    <span class="core float" id="core">${shiny(iso("holdings"), "Isotipo de Yagrom Holdings: una Y dentro de un cubo isométrico")}</span>
+    ${ORDEN.map((k, i) => `<a class="orb o${i + 1} p-${k}" href="#${k}">${shiny(iso(k))}<span>${esc(corto(k))}</span></a>`).join("")}
+  </div>`;
+
+const TICKER = [["printer", "lab", "Impresión 3D"], ["scan", "store", "Visión artificial"], ["milk", "academy", "Cursos de lácteos"], ["shield", "soluciones", "Manuales BPM y HACCP"],
+  ["cad", "lab", "Diseño CAD"], ["palette", "store", "Sensores de color"], ["flask", "academy", "Análisis de alimentos"], ["grad", "soluciones", "Asesoría de tesis"],
+  ["box", "lab", "Prototipos funcionales"], ["circuit", "store", "Arduino y ESP32"], ["cpu", "academy", "Instrumentación aplicada"], ["bars", "soluciones", "Análisis estadístico"]];
+const ticker = () => {
+  const li = TICKER.map(([i, k, t]) => `<li class="p-${k}">${ico(i)}${t}</li>`).join("");
+  return `<div class="ticker" aria-label="Algunos de nuestros servicios"><ul>${li}${li.replace(/<li /g, '<li aria-hidden="true" ')}</ul></div>`;
+};
+
+const panel = (k, i) => {
+  const p = P[k];
+  return `
+  <article class="panel p-${k}">
+    <div>
+      <div class="num">0${i + 1} de 04 · ${esc(p.area)}</div>
+      <h3>${esc(p.nombre)}</h3>
+      <p class="frase">${esc(p.frase)}</p>
+      <ul>${p.servicios.slice(0, 4).map(([t], j) => `<li>${ico(SVC_ICO[k][j])}${esc(t)}</li>`).join("")}</ul>
+      <a class="btn btn-ac" href="#${k}">Conoce ${esc(corto(k))}${ico("arrow")}</a>
+    </div>
+    <div class="art">${shiny(iso(k), "Isotipo de " + p.nombre)}</div>
+  </article>`;
+};
 
 /* ---------- Páginas ---------- */
 const PAGES = {};
+const totalSvc = ORDEN.reduce((n, k) => n + P[k].servicios.length, 0);
 
 PAGES.inicio = () => ({
   title: "Yagrom Holdings · Impresión 3D, instrumentación, cursos y asesoría en Juliaca, Puno",
   html: `
-  <section class="hero"><div class="iso-bg"></div><div class="wrap">
+  <section class="hero" id="hero"><div class="iso-bg"></div><div class="wrap">
     <div>
-      <span class="loc">Juliaca · San Román · Puno</span>
-      <h1>Tecnología que se aprende, <span>se crea</span> y se resuelve</h1>
-      <p class="lead">${esc(T.holding.quienes)}</p>
-      <div class="acts">
-        <a class="btn btn-gold" href="#lab" id="verPilares">Conoce los cuatro pilares</a>
+      <span class="loc h-in">${ico("pin")}Juliaca, San Román, Puno</span>
+      <h1 class="metal h-in">Tecnología que se aprende, se crea y se resuelve</h1>
+      <p class="lead h-in">${esc(T.holding.quienes)}</p>
+      <div class="acts h-in">
+        <a class="btn btn-gold" href="#pilares" id="verPilares">Conoce los cuatro pilares${ico("arrow")}</a>
+        <a class="btn btn-ghost" href="${wa("Hola Yagrom Holdings, quiero hacer una consulta.")}" target="_blank" rel="noopener">${ico("msg")}Escríbenos</a>
       </div>
     </div>
-    <div class="stage">
-      <div class="ring"></div><div class="ring ring2"></div>
-      <img class="core" src="${iso("holdings")}" alt="Isotipo de Yagrom Holdings: una Y dentro de un cubo isométrico">
-      ${ORDEN.map((k, i) => `<a class="orb o${i + 1} p-${k}" href="#${k}"><img src="${iso(k)}" alt=""><span>${esc(P[k].nombre.replace("Yagrom ", ""))}</span></a>`).join("")}
+    ${heroStage()}
+  </div>
+  </section>
+
+  ${ticker()}
+
+  <section class="pillars" id="pilares">
+    <div class="wrap"><div class="sec-head rv">
+      <span class="kick">Cuatro pilares, una sola corporación</span>
+      <h2>Diseñamos, equipamos, enseñamos y acompañamos</h2>
+      <p class="lead">Cada pilar tiene su especialidad, pero trabajan juntos. Elige por dónde empezar.</p>
+    </div></div>
+    <div class="hwrap" id="hwrap">
+      <div class="htrack" id="htrack">${ORDEN.map(panel).join("")}</div>
+      <div class="hprog" aria-hidden="true">${ORDEN.map(k => `<i style="--c:var(--${k})"><b></b></i>`).join("")}</div>
     </div>
-  </div></section>
+  </section>
 
-  <section id="pilares"><div class="wrap">
-    <div class="rv"><span class="kick">Cuatro pilares, una sola corporación</span>
-    <h2>Diseñamos, equipamos, enseñamos y acompañamos</h2>
-    <p class="lead">Cada pilar tiene su especialidad, pero trabajan juntos. Elige por dónde empezar.</p></div>
-    <div class="grid g4" style="margin-top:36px">${ORDEN.map(pcard).join("")}</div>
-  </div></section>
-
-  <section class="band"><div class="wrap">
-    <div class="grid g2" style="align-items:center">
-      <div class="rv"><span class="kick">Lo que nos diferencia</span>
-        <h2>Ingenieros de alimentos que hacen tecnología</h2>
-        <p class="lead">${esc(T.holding.diferencial)}</p>
-        <p class="mute">${esc(T.holding.origen)}</p>
-        <a class="link" href="#nosotros">Conoce nuestra misión y visión →</a>
-      </div>
+  <section class="band"><div class="iso-bg"></div><div class="wrap">
+    <span class="kick rv">Lo que nos diferencia</span>
+    <div class="diff">
       <div class="rv">
-        <div class="stats">
-          <div class="stat"><b data-count="4">4</b><span>pilares de negocio</span></div>
-          <div class="stat"><b data-count="${ORDEN.reduce((n, k) => n + P[k].servicios.length, 0)}">${ORDEN.reduce((n, k) => n + P[k].servicios.length, 0)}</b><span>servicios especializados</span></div>
-        </div>
-        <div class="stats" style="border-top:0">
-          <div class="stat"><b data-count="2028">2028</b><span>meta de Lab en Juliaca y Puno</span></div>
-          <div class="stat"><b data-count="2032">2032</b><span>meta de la corporación en la región sur</span></div>
-        </div>
+        <p class="big-quote metal">${esc(T.holding.diferencial)}</p>
+        <p class="mute">${esc(T.holding.origen)}</p>
+        <a class="link" href="#nosotros">Conoce nuestra misión y visión${ico("arrowup")}</a>
+      </div>
+      <div class="stats rv">
+        <div class="stat"><b data-count="4">4</b><span>pilares de negocio</span></div>
+        <div class="stat"><b data-count="${totalSvc}">${totalSvc}</b><span>servicios especializados</span></div>
+        <div class="stat"><b data-count="2028">2028</b><span>meta de Lab en Juliaca y Puno</span></div>
+        <div class="stat"><b data-count="2032">2032</b><span>meta de la corporación en la región sur</span></div>
       </div>
     </div>
   </div></section>
 
   <section><div class="wrap">
-    <div class="rv"><span class="kick">Una ruta completa</span>
+    <div class="sec-head rv"><span class="kick">Una ruta completa</span>
     <h2>Del aula al prototipo, del prototipo a la tesis</h2>
     <p class="lead">Un estudiante puede llevar un curso en Academy, fabricar su prototipo en Lab, comprar sus sensores en Store y recibir acompañamiento en su tesis con Soluciones. Todo con el mismo equipo.</p></div>
-    <div class="ruta rv">${T.holding.ruta.map(([k, v, d]) => `<a class="p-${k}" href="#${k}"><small>${esc(P[k].nombre)}</small><b>${v}</b><p>${esc(d)}</p></a>`).join("")}</div>
+    <div class="ruta rv"><div class="rail"><b></b></div>
+      ${T.holding.ruta.map(([k, v, d], i) => `<a class="paso p-${k}" href="#${k}"><span class="hx">${i + 1}</span><small>${esc(P[k].nombre)}</small><b>${v}</b><p>${esc(d)}</p></a>`).join("")}
+    </div>
   </div></section>
 
-  <section class="band"><div class="wrap grid g2" style="align-items:center">
-    <div class="rv"><span class="kick">Desde Juliaca para el sur del Perú</span>
+  <section class="band"><div class="wrap">
+    <div class="sec-head rv"><span class="kick">Desde Juliaca para el sur del Perú</span>
       <h2>Cerca de ti, en Puno</h2>
-      <p class="lead">Impresión 3D en Juliaca, sensores para la industria alimentaria, cursos aplicados y asesoría de tesis en Puno, con atención directa por WhatsApp.</p>
+      <p class="lead">Impresión 3D en Juliaca, sensores para la industria alimentaria, cursos aplicados y asesoría de tesis en Puno, con atención directa por WhatsApp. Así crecemos:</p>
     </div>
-    <div class="grid g2 rv">
-      ${ORDEN.map(k => `<div class="card p-${k}" style="border-left:3px solid var(--ac)"><h3 style="color:var(--ac);font-size:15px">${esc(P[k].nombre)}</h3><p>Meta ${P[k].horizonte}: ${esc(P[k].alcance)}</p></div>`).join("")}
+    <div class="horizon rv">
+      ${[["2028", "Juliaca y región Puno", ["lab"]], ["2030", "Región sur del Perú", ["store", "academy", "soluciones"]], ["2032", "Región sur del Perú", []]].map(([y, w, ks]) => `
+        <div class="hz-col"><div class="yr">${y}</div><div class="where">${w}</div>
+        <ul>${ks.length ? ks.map(k => `<li class="p-${k}">${esc(P[k].nombre)}</li>`).join("") : `<li>Yagrom Holdings, la corporación completa</li>`}</ul></div>`).join("")}
     </div>
   </div></section>
 
@@ -115,31 +174,32 @@ PAGES.inicio = () => ({
 PAGES.nosotros = () => ({
   title: "Nosotros · Yagrom Holdings, Juliaca",
   html: `
-  <section class="hero" style="padding-bottom:56px"><div class="iso-bg"></div><div class="wrap" style="grid-template-columns:1fr">
+  <section class="phero"><div class="iso-bg"></div><div class="corners"></div><div class="wrap">
     <div><span class="kick">Nosotros</span>
-    <h1>Ingeniería aplicada, hecha en Juliaca</h1>
+    <h1 class="metal">Ingeniería aplicada, hecha en Juliaca</h1>
     <p class="lead">${esc(T.holding.quienes)}</p>
     <p class="mute">${esc(T.holding.origen)}</p></div>
+    <div class="art">${shiny(iso("holdings"), "Isotipo de Yagrom Holdings")}</div>
   </div></section>
 
-  <section><div class="wrap">${mv(T.holding.mision, T.holding.vision, "2032", "Región sur del Perú")}</div></section>
+  <section style="padding-top:0"><div class="wrap">${mv(T.holding.mision, T.holding.vision, "2032", "región sur del Perú")}</div></section>
 
   <section class="band"><div class="wrap">
-    <div class="rv"><span class="kick">Valores</span><h2>Cómo trabajamos</h2></div>
-    <div class="grid g3" style="margin-top:28px">${T.holding.valores.map(([v, d]) => `<div class="card rv"><h3 style="color:var(--gold2)">${esc(v)}</h3><p>${esc(d)}</p></div>`).join("")}</div>
+    <div class="sec-head rv"><span class="kick">Valores</span><h2>Cómo trabajamos</h2></div>
+    <div class="values rv">${T.holding.valores.map(([v, d], i) => `<div class="val">${ico(VAL_ICO[i])}<h3>${esc(v)}</h3><p>${esc(d)}</p></div>`).join("")}</div>
   </div></section>
 
   <section><div class="wrap">
-    <div class="rv"><span class="kick">Equipo</span><h2>Socios fundadores</h2>
+    <div class="sec-head rv"><span class="kick">Equipo</span><h2>Socios fundadores</h2>
     <p class="lead">Ingenieros de industrias alimentarias de la Universidad Nacional de Juliaca.</p>
     <p><span class="tbd">Por confirmar: nombres, cargos y fotos reales del equipo</span></p></div>
-    <div class="team" style="margin-top:24px">
-      ${["Gerencia General", "Yagrom Lab", "Yagrom Store", "Yagrom Academy", "Yagrom Soluciones"].map(r => `<div class="member rv"><div class="avatar"><img src="${iso("holdings")}" alt=""></div><h3>Nombre por confirmar</h3><p class="mute" style="margin:0">${r}</p></div>`).join("")}
+    <div class="team rv">
+      ${[["Gerencia General", "holdings"], ["Yagrom Lab", "lab"], ["Yagrom Store", "store"], ["Yagrom Academy", "academy"], ["Yagrom Soluciones", "soluciones"]].map(([r, k]) => `<div class="member"><div class="avatar"><img src="${iso(k)}" alt=""></div><h3>Nombre por confirmar</h3><p class="mute" style="margin:0">${r}</p></div>`).join("")}
     </div>
   </div></section>
 
   <section class="band"><div class="wrap">
-    <div class="rv"><span class="kick">Organización</span><h2>Organigrama y flujo de atención</h2>
+    <div class="sec-head rv"><span class="kick">Organización</span><h2>Organigrama y flujo de atención</h2>
     <p class="lead">Así se organiza la corporación y así recorre un pedido desde que llega por WhatsApp hasta la entrega.</p></div>
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="true" data-chart="organigrama">Organigrama</button>
@@ -164,64 +224,61 @@ const pilarPage = k => () => {
       </div>
     </div></section>`,
     store: `
-    <section class="band"><div class="wrap grid g2" style="align-items:center">
-      <div class="rv"><span class="kick">Así funciona un sensor de color</span>
+    <section class="band"><div class="wrap grid2">
+      <div class="sec-head rv"><span class="kick">Así funciona un sensor de color</span>
         <h2>El color de la madurez, en números</h2>
         <p class="lead">Nuestros sensores y sistemas de visión artificial traducen el color de un fruto a valores medibles en RGB, CIELAB y HSV. Mueve el control para ver cómo cambian.</p>
         <p class="mute" style="font-size:14px">Demostración ilustrativa: los valores se calculan en tu pantalla, no provienen de un equipo real.</p>
       </div>
-      <div class="card rv">
-        <div class="lab-demo">
-          <div class="fruit" id="fruit" role="img" aria-label="Fruto que cambia de color"></div>
-          <div>
-            <label for="mad" style="font-weight:700">Grado de maduración: <span id="madTxt">verde</span></label>
-            <input type="range" id="mad" min="0" max="100" value="15">
-            <div class="readout">
-              <div><small>RGB</small><output id="oRGB"></output></div>
-              <div><small>CIELAB</small><output id="oLAB"></output></div>
-              <div><small>HSV</small><output id="oHSV"></output></div>
-            </div>
+      <div class="lab-demo rv">
+        <div class="fruit" id="fruit" role="img" aria-label="Fruto que cambia de color"></div>
+        <div>
+          <label for="mad" style="font-weight:700">Grado de maduración: <span id="madTxt">verde</span></label>
+          <input type="range" id="mad" min="0" max="100" value="15">
+          <div class="readout">
+            <div><small>RGB</small><output id="oRGB"></output></div>
+            <div><small>CIELAB</small><output id="oLAB"></output></div>
+            <div><small>HSV</small><output id="oHSV"></output></div>
           </div>
         </div>
       </div>
     </div></section>`,
-    academy: `<div class="wrap"><div class="note rv"><b>Modalidad</b><span>${esc(p.nota)}</span></div></div>`,
-    soluciones: `<div class="wrap"><div class="note rv"><b>Compromiso</b><span>${esc(p.nota)}</span></div></div>`
+    academy: `<div class="note rv">${ico("book")}<span><b>Modalidad.</b> ${esc(p.nota)}</span></div>`,
+    soluciones: `<div class="note rv">${ico("scale")}<span><b>Compromiso.</b> ${esc(p.nota)}</span></div>`
   }[k];
   const red = redes(k);
   return {
     title: p.seoTitulo, desc: p.seoDesc, cls: `p-${k}`,
     html: `
-    <section class="phero"><div class="iso-bg"></div><div class="wrap">
+    <section class="phero"><div class="iso-bg"></div><div class="corners"></div><div class="wrap">
       <div>
-        <span class="kick">${esc(p.nombre)} · ${esc(p.area)}</span>
-        <h1>${esc(p.titular)}</h1>
+        <span class="kick">${esc(p.nombre)}: ${esc(p.area.toLowerCase())}</span>
+        <h1 class="metal">${esc(p.titular)}</h1>
         <p class="frase">${esc(p.frase)}</p>
         <p class="lead">${esc(p.descripcion)}</p>
-        <div class="acts" style="margin-top:24px"><a class="btn btn-ac" href="${wa(p.mensaje)}" target="_blank" rel="noopener">${esc(p.cta)}</a></div>
+        <div class="acts"><a class="btn btn-ac" href="${wa(p.mensaje)}" target="_blank" rel="noopener">${esc(p.cta)}${ico("arrow")}</a></div>
       </div>
-      <img class="logo" src="${iso(k)}" alt="Isotipo de ${esc(p.nombre)}">
+      <div class="art">${shiny(iso(k), "Isotipo de " + p.nombre)}</div>
     </div></section>
 
-    <section><div class="wrap">
-      <div class="rv"><span class="kick">Servicios</span><h2>Qué hacemos en ${esc(p.nombre.replace("Yagrom ", ""))}</h2></div>
-      <div class="grid g3" style="margin-top:28px">${p.servicios.map(([t, d]) => `<div class="card svc rv"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("")}</div>
-    </div>
-    ${k === "academy" || k === "soluciones" ? extra : ""}
-    </section>
+    <section style="padding-top:clamp(40px,6vw,80px)"><div class="wrap">
+      <div class="sec-head rv"><span class="kick">Servicios</span><h2>Qué hacemos en ${esc(corto(k))}</h2></div>
+      <div class="svc-list rv">${p.servicios.map(([t, d], j) => `<div class="svc"><span class="ic">${ico(SVC_ICO[k][j])}</span><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></div>`).join("")}</div>
+      ${k === "academy" || k === "soluciones" ? extra : ""}
+    </div></section>
 
     ${k === "lab" || k === "store" ? extra : ""}
 
     <section${k === "lab" || k === "store" ? "" : ' class="band"'}><div class="wrap">
       ${mv(p.mision, p.vision, p.horizonte, p.alcance)}
-      <div class="rv" style="margin-top:36px">
+      <div class="rv" style="margin-top:44px">
         ${red ? `<h3>Síguenos</h3><div class="social">${red}</div>` : `<p class="mute">Redes sociales de ${esc(p.nombre)}: <span class="tbd">próximamente</span></p>`}
-        <h3 style="margin-top:28px">Los otros pilares</h3>
+        <h3 style="margin-top:32px">Los otros pilares</h3>
         <div class="otros">${ORDEN.filter(o => o !== k).map(o => `<a class="p-${o}" href="#${o}"><img src="${iso(o)}" alt="">${esc(P[o].nombre)}</a>`).join("")}</div>
       </div>
     </div></section>
 
-    ${cta(`Hablemos de tu ${{lab: "pieza", store: "equipo", academy: "formación", soluciones: "proyecto"}[k]}`, "Respondemos por WhatsApp. Cuéntanos qué necesitas y te damos una propuesta.", esc(p.cta), p.mensaje, "btn-ac")}`
+    ${cta(`Hablemos de tu ${{lab: "pieza", store: "equipo", academy: "formación", soluciones: "proyecto"}[k]}`, "Respondemos por WhatsApp. Cuéntanos qué necesitas y te damos una propuesta.", esc(p.cta), p.mensaje, k)}`
   };
 };
 ORDEN.forEach(k => PAGES[k] = pilarPage(k));
@@ -229,16 +286,18 @@ ORDEN.forEach(k => PAGES[k] = pilarPage(k));
 PAGES.proyectos = () => ({
   title: "Proyectos · Yagrom Holdings",
   html: `
-  <section><div class="wrap">
-    <span class="kick">Portafolio</span><h1>Proyectos</h1>
+  <section class="phero simple"><div class="iso-bg"></div><div class="corners"></div><div class="wrap"><div>
+    <span class="kick">Portafolio</span><h1 class="metal">Proyectos</h1>
     <p class="lead">Trabajos de los cuatro pilares. Filtra por área.</p>
     <p><span class="tbd">Espacios reservados: aquí irán las fotos y descripciones de trabajos reales</span></p>
+  </div></div></section>
+  <section style="padding-top:0"><div class="wrap">
     <div class="filters" role="group" aria-label="Filtrar por pilar">
       <button aria-pressed="true" data-f="todos">Todos</button>
-      ${ORDEN.map(k => `<button class="p-${k}" aria-pressed="false" data-f="${k}">${esc(P[k].nombre.replace("Yagrom ", ""))}</button>`).join("")}
+      ${ORDEN.map(k => `<button class="p-${k}" aria-pressed="false" data-f="${k}">${esc(corto(k))}</button>`).join("")}
     </div>
-    <div class="grid g3" id="projs">
-      ${T.proyectos.map(([k, t]) => `<article class="proj p-${k}" data-k="${k}"><div class="ph"><em>Foto por publicar</em><img src="${iso(k)}" alt=""></div><div class="t"><small>${esc(P[k].nombre)}</small><h3>${esc(t)}</h3></div></article>`).join("")}
+    <div class="projs" id="projs">
+      ${T.proyectos.map(([k, t]) => `<article class="proj p-${k} rv" data-k="${k}"><div class="ph"><em>Foto por publicar</em><img src="${iso(k)}" alt=""></div><div class="t"><small>${esc(P[k].nombre)}</small><h3>${esc(t)}</h3></div></article>`).join("")}
     </div>
   </div></section>
   ${cta("¿Quieres que tu proyecto esté aquí?", "Cuéntanos tu idea y empecemos.", "Escríbenos por WhatsApp", "Hola Yagrom Holdings, tengo un proyecto.")}`
@@ -249,33 +308,35 @@ PAGES.contacto = () => {
   return {
     title: "Contacto · Yagrom Holdings, Juliaca, Puno",
     html: `
-  <section><div class="wrap">
-    <span class="kick">Contacto</span><h1>Conversemos</h1>
+  <section class="phero simple"><div class="iso-bg"></div><div class="corners"></div><div class="wrap"><div>
+    <span class="kick">Contacto</span><h1 class="metal">Conversemos</h1>
     <p class="lead">Escríbenos y te derivamos al pilar indicado. La forma más rápida es WhatsApp.</p>
-    <div class="contact" style="margin-top:32px">
-      <form class="card" id="form" novalidate>
-        <h2 style="font-size:24px">Envíanos tu consulta</h2>
-        <p class="mute" style="font-size:15px">Al presionar el botón se abre WhatsApp con tu mensaje listo para enviar.</p>
+  </div></div></section>
+  <section style="padding-top:0"><div class="wrap">
+    <div class="contact">
+      <form class="card rv" id="form" novalidate>
+        <h2 style="font-size:28px">Envíanos tu consulta</h2>
+        <p style="font-size:15px">Al presionar el botón se abre WhatsApp con tu mensaje listo para enviar.</p>
         <div class="f"><label for="fNom">Nombre</label><input id="fNom" autocomplete="name" required></div>
         <div class="f"><label for="fPil">¿Con qué te ayudamos?</label>
-          <select id="fPil">${ORDEN.map(k => `<option value="${k}">${esc(P[k].nombre)} · ${esc(P[k].area)}</option>`).join("")}<option value="holdings">Otro tema</option></select></div>
+          <select id="fPil">${ORDEN.map(k => `<option value="${k}">${esc(P[k].nombre)}: ${esc(P[k].area.toLowerCase())}</option>`).join("")}<option value="holdings">Otro tema</option></select></div>
         <div class="f"><label for="fMsg">Mensaje</label><textarea id="fMsg" placeholder="Cuéntanos qué necesitas, para cuándo y en qué cantidad."></textarea></div>
-        <a class="btn btn-gold" id="fSend" href="${wa()}" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+        <a class="btn btn-gold" id="fSend" href="${wa()}" target="_blank" rel="noopener">Enviar por WhatsApp${ico("arrow")}</a>
       </form>
-      <div class="grid" style="gap:20px">
-        <div class="card">
+      <div style="display:grid;gap:20px">
+        <div class="card rv">
           <h3>WhatsApp y llamadas</h3>
-          <p style="font-size:24px;font-weight:800;color:var(--ink);margin:6px 0 12px">${fono(C.whatsapp)}</p>
-          <a class="link" href="${wa("Hola Yagrom Holdings")}" target="_blank" rel="noopener">Abrir chat →</a>
+          <p class="big-num metal-gold">${fono(C.whatsapp)}</p>
+          <a class="link" href="${wa("Hola Yagrom Holdings")}" target="_blank" rel="noopener">Abrir chat${ico("arrowup")}</a>
         </div>
-        <div class="card">
+        <div class="card rv">
           <h3>Formas de pago</h3>
           <p>Válidas para los cuatro pilares.</p>
-          <div class="pay"><div><small>Yape</small><b>${fono(C.pagos.yape.numero)}</b>${C.pagos.yape.titular ? `<small>${esc(C.pagos.yape.titular)}</small>` : ""}</div><button class="copy" data-copy="${esc(C.pagos.yape.numero)}">Copiar</button></div>
-          <div class="pay"><div><small>Plin</small><b>${fono(C.pagos.plin.numero)}</b>${C.pagos.plin.titular ? `<small>${esc(C.pagos.plin.titular)}</small>` : ""}</div><button class="copy" data-copy="${esc(C.pagos.plin.numero)}">Copiar</button></div>
-          ${C.pagos.cuentas.map(c => `<div class="pay"><div><small>${esc(c.banco)} · ${esc(c.tipo)}</small><b>${esc(c.numero)}</b>${c.cci ? `<small>CCI ${esc(c.cci)}</small>` : ""}</div><button class="copy" data-copy="${esc(c.numero)}">Copiar</button></div>`).join("")}
+          <div class="pay"><div><small>Yape</small><b>${fono(C.pagos.yape.numero)}</b>${C.pagos.yape.titular ? `<small>${esc(C.pagos.yape.titular)}</small>` : ""}</div><button class="copy" data-copy="${esc(C.pagos.yape.numero)}">${ico("copy")}Copiar</button></div>
+          <div class="pay"><div><small>Plin</small><b>${fono(C.pagos.plin.numero)}</b>${C.pagos.plin.titular ? `<small>${esc(C.pagos.plin.titular)}</small>` : ""}</div><button class="copy" data-copy="${esc(C.pagos.plin.numero)}">${ico("copy")}Copiar</button></div>
+          ${C.pagos.cuentas.map(c => `<div class="pay"><div><small>${esc(c.banco)}, ${esc(c.tipo)}</small><b>${esc(c.numero)}</b>${c.cci ? `<small>CCI ${esc(c.cci)}</small>` : ""}</div><button class="copy" data-copy="${esc(c.numero)}">${ico("copy")}Copiar</button></div>`).join("")}
         </div>
-        <div class="card">
+        <div class="card rv">
           <h3>Datos de la empresa</h3>
           <dl class="data">
             <dt>Ubicación</dt><dd>${esc(e.ciudad)}, ${esc(e.provincia)}, ${esc(e.region)}</dd>
@@ -285,7 +346,7 @@ PAGES.contacto = () => {
             <dt>Horario</dt><dd>${tbd(e.horario)}</dd>
           </dl>
         </div>
-        <div class="card">
+        <div class="card rv">
           <h3>Redes de DAYAMIX 3D</h3>
           <div class="social">${redes("dayamix")}</div>
           <p style="margin-top:14px;font-size:14px">Las redes de Holdings, Store, Academy y Soluciones: <span class="tbd">próximamente</span></p>
@@ -300,7 +361,7 @@ PAGES.contacto = () => {
 document.getElementById("pie").innerHTML = `
   <div class="wrap">
     <div class="fgrid">
-      <div><img src="assets/logos/holdings-horizontal.svg" alt="Yagrom Holdings" style="height:56px;width:auto;margin-bottom:14px">
+      <div><img src="assets/logos/holdings-horizontal.svg" alt="Yagrom Holdings" style="height:60px;width:auto;margin-bottom:16px">
         <p class="mute">${esc(C.empresa.lema)}.<br>${esc(C.empresa.ciudad)}, ${esc(C.empresa.region)}, ${esc(C.empresa.pais)}.</p></div>
       <div><h4>Pilares</h4><ul>${ORDEN.map(k => `<li><a href="#${k}">${esc(P[k].nombre)}</a></li>`).join("")}</ul></div>
       <div><h4>Corporación</h4><ul><li><a href="#nosotros">Nosotros</a></li><li><a href="#proyectos">Proyectos</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
@@ -311,26 +372,25 @@ document.getElementById("pie").innerHTML = `
         ${Object.entries(C.redes.dayamix).filter(([, u]) => u).map(([r, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">DAYAMIX en ${NOMBRE_RED[r]}</a></li>`).join("")}
       </ul></div>
     </div>
-    <div class="legal"><span>© ${new Date().getFullYear()} ${esc(C.empresa.razonSocial || C.empresa.nombre)} · RUC ${C.empresa.ruc ? esc(C.empresa.ruc) : "por confirmar"}</span><span>Juliaca · Puno · Perú</span></div>
+    <div class="wordmark" aria-hidden="true">YAGROM</div>
+    <div class="legal"><span>© ${new Date().getFullYear()} ${esc(C.empresa.razonSocial || C.empresa.nombre)}. RUC ${C.empresa.ruc ? esc(C.empresa.ruc) : "por confirmar"}</span><span>Juliaca, Puno, Perú · <a href="v1/" style="color:inherit">ver versión anterior</a></span></div>
   </div>`;
 
 /* ---------- Comportamiento ---------- */
 const main = document.getElementById("contenido");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const G = window.gsap, ST = window.ScrollTrigger;
+const anim = !!(G && ST) && !reduce;
+if (anim) { G.registerPlugin(ST); document.documentElement.classList.add("gs"); }
 const metaDesc = document.querySelector('meta[name="description"]');
 const defDesc = metaDesc.content;
 const toast = document.getElementById("toast");
 const say = t => { toast.textContent = t; toast.classList.add("on"); setTimeout(() => toast.classList.remove("on"), 1800); };
-
-const revealObs = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  e.target.classList.add("in"); revealObs.unobserve(e.target);
-  e.target.querySelectorAll("[data-count]").forEach(countUp);
-}), {threshold: .12});
+const header = document.getElementById("top"), bar = document.getElementById("progress");
 
 function countUp(el) {
   const to = +el.dataset.count, from = to > 1000 ? to - 30 : 0, t0 = performance.now(), d = 1400;
-  if (reduce) { el.textContent = to; return; }
+  if (!anim) { el.textContent = to; return; }
   const step = t => { const k = Math.min(1, (t - t0) / d), e = 1 - (1 - k) ** 3; el.textContent = Math.round(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
 }
@@ -338,8 +398,8 @@ function countUp(el) {
 /* Conversión de color para la demo de Store */
 function rgb2lab(r, g, b) {
   const f = c => { c /= 255; return c > .04045 ? ((c + .055) / 1.055) ** 2.4 : c / 12.92; };
-  const R = f(r), G = f(g), B = f(b);
-  let x = (R * .4124 + G * .3576 + B * .1805) / .95047, y = R * .2126 + G * .7152 + B * .0722, z = (R * .0193 + G * .1192 + B * .9505) / 1.08883;
+  const R = f(r), Gc = f(g), B = f(b);
+  let x = (R * .4124 + Gc * .3576 + B * .1805) / .95047, y = R * .2126 + Gc * .7152 + B * .0722, z = (R * .0193 + Gc * .1192 + B * .9505) / 1.08883;
   const h = t => t > .008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116;
   x = h(x); y = h(y); z = h(z);
   return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
@@ -362,7 +422,7 @@ function initDemo() {
     document.getElementById("fruit").style.background = `radial-gradient(circle at 35% 30%, rgb(${Math.min(255, r + 50)},${Math.min(255, g + 50)},${Math.min(255, b + 40)}), rgb(${r},${g},${b}) 55%)`;
     const [L, A, B] = rgb2lab(r, g, b), [H, S, V] = rgb2hsv(r, g, b);
     document.getElementById("oRGB").textContent = `${r}, ${g}, ${b}`;
-    document.getElementById("oLAB").textContent = `L ${L.toFixed(0)} · a ${A.toFixed(0)} · b ${B.toFixed(0)}`;
+    document.getElementById("oLAB").textContent = `L ${L.toFixed(0)}, a ${A.toFixed(0)}, b ${B.toFixed(0)}`;
     document.getElementById("oHSV").textContent = `${H}°, ${S.toFixed(0)}%, ${V.toFixed(0)}%`;
     document.getElementById("madTxt").textContent = names[Math.round(v)];
   };
@@ -389,8 +449,64 @@ function wireForm() {
   f.addEventListener("input", upd); f.addEventListener("submit", e => e.preventDefault()); upd();
 }
 
+/* ---------- Animaciones con GSAP ---------- */
+let mm = null;
+function animate(id) {
+  main.querySelectorAll("[data-count]").forEach(el => { if (!anim) countUp(el); });
+  if (!anim) return;
+  mm = G.matchMedia();
+
+  /* Entrada de la portada: una sola secuencia orquestada */
+  const stage = document.getElementById("stage");
+  if (stage) {
+    const tl = G.timeline({defaults: {ease: "power3.out"}});
+    tl.from(".h-in", {y: 30, opacity: 0, duration: .9, stagger: .1})
+      .from("#core", {scale: .7, opacity: 0, duration: 1.2, ease: "expo.out"}, .1);
+    stage.querySelectorAll("path.tr").forEach(p => { const L = p.getTotalLength(); G.set(p, {strokeDasharray: L, strokeDashoffset: L}); });
+    tl.to(stage.querySelectorAll("path.tr"), {strokeDashoffset: 0, duration: 1, stagger: .05, ease: "power2.inOut"}, .5)
+      .from(stage.querySelectorAll(".node"), {scale: 0, transformOrigin: "50% 50%", duration: .4, stagger: .04}, 1.2)
+      .from(".orb", {y: 20, opacity: 0, duration: .8, stagger: .1, ease: "back.out(1.7)"}, .9)
+      .from(".traces .faint", {opacity: 0, duration: 1.2}, .6);
+    /* Paralaje suave del logo al bajar */
+    G.to("#core", {yPercent: 18, ease: "none", scrollTrigger: {trigger: "#hero", start: "top top", end: "bottom top", scrub: true}});
+  }
+
+  /* Pilares: desplazamiento horizontal fijado en pantallas grandes */
+  const track = document.getElementById("htrack");
+  if (track) mm.add("(min-width: 1024px) and (min-height: 640px)", () => {
+    document.body.classList.add("is-h");
+    const dist = () => track.scrollWidth - innerWidth;
+    const bars = main.querySelectorAll(".hprog b");
+    const tw = G.to(track, {x: () => -dist(), ease: "none", scrollTrigger: {
+      trigger: "#hwrap", pin: true, scrub: .8, start: "top top", end: () => "+=" + dist(), invalidateOnRefresh: true,
+      onUpdate: s => bars.forEach((b, i) => G.set(b, {scaleX: Math.min(1, Math.max(0, s.progress * bars.length - i))}))
+    }});
+    main.querySelectorAll(".panel .art").forEach(a => G.fromTo(a, {rotate: -8, scale: .9}, {rotate: 0, scale: 1, ease: "none",
+      scrollTrigger: {trigger: a.closest(".panel"), containerAnimation: tw, start: "left right", end: "center center", scrub: true}}));
+    return () => document.body.classList.remove("is-h");
+  });
+
+  /* Apariciones por grupos (no elemento por elemento) */
+  ST.batch(main.querySelectorAll(".rv"), {start: "top 88%", once: true,
+    onEnter: els => G.to(els, {opacity: 1, y: 0, duration: .9, stagger: .08, ease: "power3.out",
+      onStart: () => els.forEach(el => el.querySelectorAll("[data-count]").forEach(countUp))})});
+
+  /* Ruta: la línea se llena al avanzar */
+  const rail = main.querySelector(".rail b");
+  if (rail) G.fromTo(rail, {scaleX: 0}, {scaleX: 1, ease: "none", scrollTrigger: {trigger: ".ruta", start: "top 75%", end: "bottom 55%", scrub: true}});
+
+  /* Isotipo de las páginas de pilar: leve giro al bajar */
+  const art = main.querySelector(".phero .art");
+  if (art) G.to(art, {yPercent: 14, ease: "none", scrollTrigger: {trigger: ".phero", start: "top top", end: "bottom top", scrub: true}});
+
+  ST.refresh();
+}
+
 function render() {
+  if (mm) { mm.revert(); mm = null; }
+  if (ST) ST.getAll().forEach(t => t.kill());
   let id = location.hash.slice(1) || "inicio";
+  if (id === "pilares") { id = "inicio"; }
   if (!PAGES[id]) id = "inicio";
   const pg = PAGES[id]();
   main.innerHTML = pg.html;
@@ -398,20 +514,21 @@ function render() {
   metaDesc.content = pg.desc || defDesc;
   document.body.className = pg.cls || "";
   document.querySelectorAll("nav a").forEach(a => a.getAttribute("href") === "#" + id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  const fl = document.getElementById("wa");
-  fl.href = wa(ORDEN.includes(id) ? P[id].mensaje : "Hola Yagrom Holdings, quiero hacer una consulta.");
+  document.getElementById("wa").href = wa(ORDEN.includes(id) ? P[id].mensaje : "Hola Yagrom Holdings, quiero hacer una consulta.");
   nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false");
   window.scrollTo({top: 0, behavior: "instant"});
-  main.querySelectorAll(".rv").forEach(el => reduce ? el.classList.add("in") : revealObs.observe(el));
-  if (reduce) main.querySelectorAll("[data-count]").forEach(countUp);
   initDemo(); wireForm();
   if (id === "nosotros") showChart("organigrama");
-  const vp = document.getElementById("verPilares");
-  if (vp) vp.addEventListener("click", e => { e.preventDefault(); document.getElementById("pilares").scrollIntoView({behavior: reduce ? "auto" : "smooth"}); });
+  main.querySelectorAll('a[href="#pilares"]').forEach(a => a.addEventListener("click", e => {
+    e.preventDefault(); document.getElementById("pilares").scrollIntoView({behavior: reduce ? "auto" : "smooth"});
+  }));
+  animate(id);
+  onScroll();
 }
+const go = () => document.startViewTransition && !reduce ? document.startViewTransition(render) : render();
 
 const nav = document.getElementById("nav"), menuBtn = document.getElementById("menuBtn");
-menuBtn.addEventListener("click", () => { const o = nav.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", o); });
+menuBtn.addEventListener("click", () => { const o = nav.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", o); header.classList.toggle("solid", o || scrollY > 30); });
 
 main.addEventListener("click", async e => {
   const c = e.target.closest("[data-copy]");
@@ -422,17 +539,23 @@ main.addEventListener("click", async e => {
     const k = f.dataset.f;
     document.querySelectorAll("[data-f]").forEach(b => b.setAttribute("aria-pressed", b === f));
     document.querySelectorAll("#projs .proj").forEach(p => p.hidden = !(k === "todos" || p.dataset.k === k));
+    if (ST) ST.refresh();
   }
 });
 
-/* Inclinación suave de las tarjetas de pilar con el mouse */
+/* Luz dorada que sigue al cursor en la portada */
 main.addEventListener("pointermove", e => {
-  const c = e.target.closest(".pcard"); if (!c || reduce || e.pointerType !== "mouse") return;
-  const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-  c.style.transform = `translateY(-6px) perspective(700px) rotateX(${-y * 6}deg) rotateY(${x * 8}deg)`;
+  const h = e.target.closest(".hero"); if (!h || e.pointerType !== "mouse") return;
+  const r = h.getBoundingClientRect();
+  h.style.setProperty("--mx", (e.clientX - r.left) + "px"); h.style.setProperty("--my", (e.clientY - r.top) + "px");
 });
-main.addEventListener("pointerout", e => { const c = e.target.closest(".pcard"); if (c && !c.contains(e.relatedTarget)) c.style.transform = ""; });
 
-addEventListener("hashchange", render);
+function onScroll() {
+  header.classList.toggle("solid", scrollY > 30 || nav.classList.contains("open"));
+  const max = document.documentElement.scrollHeight - innerHeight;
+  bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+}
+addEventListener("scroll", onScroll, {passive: true});
+addEventListener("hashchange", e => { if (location.hash === "#pilares") return; go(); });
 render();
 }

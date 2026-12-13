@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yagrom Holdings · Impresión 3D, instrumentación, cursos y asesoría en Juliaca, Puno</title>
-<meta name="claude:search" content="Sitio web corporativo de Yagrom Holdings, una corporación de tecnología con cuatro pilares: fabricación digital e impresión 3D, instrumentación para alimentos, cursos aplicados y asesoría académica. Se navega por páginas de Inicio, Nosotros, cada pilar, Proyectos y Contacto con botón de WhatsApp. Diseño oscuro azul marino con dorado y un color por pilar.">
+<meta name="claude:search" content="Sitio web corporativo de Yagrom Holdings, una corporación de tecnología con cuatro pilares: fabricación digital e impresión 3D, instrumentación para alimentos, cursos aplicados y asesoría académica. Se navega por páginas de Inicio, Nosotros, cada pilar, Proyectos y Contacto con botón de WhatsApp. Diseño oscuro azul marino con acabados metálicos dorados y plateados, trazos de circuito animados en la portada, paneles de pilares con desplazamiento horizontal y un color por pilar.">
 <meta name="description" content="Yagrom Holdings, desde Juliaca (Puno): impresión 3D y prototipos con DAYAMIX 3D, sensores e instrumentación para la industria alimentaria, cursos aplicados y asesoría de tesis, BPM y HACCP.">
 <meta name="keywords" content="impresión 3D Juliaca, impresión 3D Puno, prototipos 3D, sensores industria alimentaria, visión artificial alimentos, Arduino ESP32 Puno, cursos industrias alimentarias Juliaca, asesoría de tesis Puno, manual BPM, plan HACCP, UNAJ">
 <meta name="theme-color" content="#0F2240">
@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/logos/holdings-isotipo.svg">
 <link rel="stylesheet" href="css/estilos.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Yagrom Holdings","slogan":"Tecnología que se aprende, se crea y se resuelve",
@@ -32,11 +33,12 @@
 </head>
 <body>
 <a class="skip" href="#contenido" onclick="event.preventDefault();document.getElementById('contenido').focus()">Saltar al contenido</a>
+<div class="progress" id="progress"></div>
 
-<header>
+<header id="top">
   <div class="wrap bar">
-    <a class="brand" href="#inicio" aria-label="Yagrom Holdings, ir al inicio"><img src="assets/logos/holdings-horizontal.svg" alt="Yagrom Holdings" width="119" height="46"></a>
-    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">☰</button>
+    <a class="brand" href="#inicio" aria-label="Yagrom Holdings, ir al inicio"><img src="assets/logos/holdings-horizontal.svg" alt="Yagrom Holdings" width="130" height="50"></a>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><span></span><span></span></button>
     <nav id="nav" aria-label="Principal">
       <ul>
         <li><a href="#inicio">Inicio</a></li>
@@ -46,7 +48,7 @@
         <li><a class="dot" style="--c:var(--academy)" href="#academy">Academy</a></li>
         <li><a class="dot" style="--c:var(--soluciones)" href="#soluciones">Soluciones</a></li>
         <li><a href="#proyectos">Proyectos</a></li>
-        <li><a href="#contacto">Contacto</a></li>
+        <li><a class="nav-cta" href="#contacto">Contacto</a></li>
       </ul>
     </nav>
   </div>
@@ -67,8 +69,13 @@
 </a>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/config.js"></script>
-<script src="js/contenido.js"></script>
-<script src="js/app.js"></script>
+<!-- Librerías de animación (GSAP + ScrollTrigger, gratuitas, guardadas en el propio sitio).
+     Si no cargan, la web funciona igual, solo sin animaciones al desplazarse. -->
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/config.js" defer></script>
+<script src="js/contenido.js" defer></script>
+<script src="js/iconos.js" defer></script>
+<script src="js/app.js" defer></script>
 </body>
 </html>
