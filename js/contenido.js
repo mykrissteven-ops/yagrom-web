@@ -48,8 +48,7 @@ window.YAGROM_CONTENIDO = {
       vision: "Ser al 2028 el taller de fabricación digital de referencia en Juliaca y la región Puno, y proyectarse al sur del país, reconocido porque ninguna idea es demasiado pequeña ni demasiado compleja para producirse aquí.",
       horizonte: "2028",
       alcance: "Juliaca y región Puno",
-      cta: "Cotizar mi pieza",
-      mensaje: "Hola Yagrom Lab / DAYAMIX 3D, quiero cotizar una impresión 3D."
+      cta: "Cotizar mi pieza"
     },
 
     store: {
@@ -71,8 +70,7 @@ window.YAGROM_CONTENIDO = {
       vision: "Ser al 2030 el proveedor de confianza en instrumentación aplicada a alimentos de la región sur del Perú, reconocido por ofrecer equipos que un estudiante puede comprar y un profesional puede usar.",
       horizonte: "2030",
       alcance: "Región sur del Perú",
-      cta: "Consultar un equipo",
-      mensaje: "Hola Yagrom Store, quiero información sobre un equipo o sensor."
+      cta: "Consultar un equipo"
     },
 
     academy: {
@@ -96,8 +94,7 @@ window.YAGROM_CONTENIDO = {
       vision: "Ser al 2030 la escuela práctica de referencia en ingeniería de industrias alimentarias del sur del Perú, donde se aprende haciendo lo que después se hará en el trabajo.",
       horizonte: "2030",
       alcance: "Sur del Perú",
-      cta: "Pedir información del curso",
-      mensaje: "Hola Yagrom Academy, quiero información sobre sus cursos."
+      cta: "Pedir información del curso"
     },
 
     soluciones: {
@@ -124,8 +121,7 @@ window.YAGROM_CONTENIDO = {
       vision: "Ser al 2030 el aliado de confianza en investigación y documentación técnica para estudiantes y empresas del sector alimentario de la región sur, reconocido por la calidad de su asesoría y por formar mientras acompaña.",
       horizonte: "2030",
       alcance: "Región sur del Perú",
-      cta: "Solicitar asesoría",
-      mensaje: "Hola Yagrom Soluciones, quiero solicitar una asesoría."
+      cta: "Solicitar asesoría"
     }
   },
 

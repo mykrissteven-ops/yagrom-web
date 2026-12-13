@@ -419,3 +419,5 @@ footer li a:hover{color:var(--ink)}
 .panel .art img,.phero .art img{filter:drop-shadow(0 30px 40px rgba(0,0,0,.6)) drop-shadow(0 0 30px color-mix(in srgb,var(--ac) 35%,transparent))}
 .avatar img,.otros img,.ph img{filter:drop-shadow(0 6px 12px rgba(0,0,0,.45))}
 @media(prefers-reduced-motion:reduce){.motes{display:none}}
+
+.svc-wa{font-size:14px;min-height:40px;margin-top:6px}

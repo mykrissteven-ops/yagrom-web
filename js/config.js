@@ -32,6 +32,21 @@ window.YAGROM_CONFIG = {
   // Ejemplo: { nombre: "Ing. Nombre Apellido", cargo: "Gerente general", pilar: "holdings", foto: "assets/equipo/nombre.jpg" }
   equipo: [],
 
+  // Mensajes que llegan ya escritos a WhatsApp según el botón que pulse el cliente.
+  // Puedes cambiarlos aquí. {marca}, {servicio}, {nombre} y {mensaje} se reemplazan solos.
+  mensajes: {
+    general:    "Hola, Yagrom Holdings. Les escribo desde su página web y me gustaría recibir información sobre sus servicios. ¿Me podrían orientar, por favor?",
+    idea:       "Hola, Yagrom Holdings. Visité su página web y tengo una idea (o un proyecto) que me gustaría conversar con ustedes. ¿Me ayudan a ver con qué área puedo trabajarla?",
+    nosotros:   "Hola, Yagrom Holdings. Conocí su trabajo en la página web y me interesa conversar con ustedes sobre un proyecto o una posible colaboración.",
+    proyectos:  "Hola, Yagrom Holdings. Vi la sección de proyectos de su web y tengo uno en mente. ¿Podemos conversar sobre cómo hacerlo realidad?",
+    lab:        "Hola, DAYAMIX 3D (Yagrom Lab). Vi su página web y quisiera cotizar una impresión 3D. Les cuento mi idea para que me indiquen el precio y el tiempo de entrega.",
+    store:      "Hola, Yagrom Store. Vi su página web y me interesa un equipo o sensor para mi proyecto. ¿Me podrían brindar información sobre disponibilidad y precios?",
+    academy:    "Hola, Yagrom Academy. Vi su página web y me interesan sus cursos. ¿Me podrían compartir las próximas fechas, la modalidad y el costo?",
+    soluciones: "Hola, Yagrom Soluciones. Vi su página web y necesito asesoría para un trabajo. ¿Podemos coordinar para contarles en qué consiste?",
+    servicio:   "Hola, {marca}. Vi en su página web el servicio de «{servicio}» y me gustaría recibir más información y una cotización. ¿Me ayudan, por favor?",
+    formulario: "Hola, {marca}. {nombre}Les escribo desde su página web. {mensaje}"
+  },
+
   // Línea principal de la empresa (WhatsApp y llamadas)
   whatsapp: "906269840",
   codigoPais: "51",

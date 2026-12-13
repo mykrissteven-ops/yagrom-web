@@ -7,6 +7,10 @@ const C = window.YAGROM_CONFIG, T = window.YAGROM_CONTENIDO, P = T.pilares, IC =
 const ORDEN = ["lab", "store", "academy", "soluciones"];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fono = n => String(n).replace(/(\d{3})(\d{3})(\d{3})/, "$1 $2 $3");
+const M = C.mensajes || {};
+const fill = (t, v = {}) => String(t || "").replace(/\{(\w+)\}/g, (_, k) => v[k] ?? "").replace(/\s+/g, " ").trim();
+const msgDe = k => M[k] || (P[k] && P[k].mensaje) || M.general;
+const marca = k => k === "lab" ? "DAYAMIX 3D (Yagrom Lab)" : (P[k] ? P[k].nombre : "Yagrom Holdings");
 const wa = msg => `https://wa.me/${C.codigoPais}${C.whatsapp}` + (msg ? `?text=${encodeURIComponent(msg)}` : "");
 const iso = k => `assets/marca/${k}.webp`;
 const isoS = k => `assets/marca/${k}-sm.webp`;
@@ -112,7 +116,7 @@ PAGES.inicio = () => ({
       <p class="lead h-in">${esc(T.holding.quienes)}</p>
       <div class="acts h-in">
         <a class="btn btn-gold" href="#pilares" id="verPilares">Conoce los cuatro pilares${ico("arrow")}</a>
-        <a class="btn btn-ghost" href="${wa("Hola Yagrom Holdings, quiero hacer una consulta.")}" target="_blank" rel="noopener">${ico("msg")}Escríbenos</a>
+        <a class="btn btn-ghost" href="${wa(msgDe("general"))}" target="_blank" rel="noopener">${ico("msg")}Escríbenos</a>
       </div>
     </div>
     ${heroStage()}
@@ -171,7 +175,7 @@ PAGES.inicio = () => ({
     </div>
   </div></section>
 
-  ${cta("¿Tienes una idea, un proyecto o una tesis?", "Cuéntanos qué necesitas y te derivamos al pilar indicado.", "Escríbenos por WhatsApp", "Hola Yagrom Holdings, quiero hacer una consulta.")}`
+  ${cta("¿Tienes una idea, un proyecto o una tesis?", "Cuéntanos qué necesitas y te derivamos al pilar indicado.", "Escríbenos por WhatsApp", msgDe("idea"))}`
 });
 
 PAGES.nosotros = () => ({
@@ -211,7 +215,7 @@ PAGES.nosotros = () => ({
     <div class="chart rv" id="chart" role="tabpanel"><p class="mute" style="padding:20px">Cargando…</p></div>
   </div></section>
 
-  ${cta("¿Quieres trabajar con nosotros?", "Escríbenos y conversemos sobre tu proyecto.", "Escríbenos por WhatsApp", "Hola Yagrom Holdings, quiero conversar sobre un proyecto.")}`
+  ${cta("¿Quieres trabajar con nosotros?", "Escríbenos y conversemos sobre tu proyecto.", "Escríbenos por WhatsApp", msgDe("nosotros"))}`
 });
 
 const pilarPage = k => () => {
@@ -259,14 +263,14 @@ const pilarPage = k => () => {
         <h1 class="metal">${esc(p.titular)}</h1>
         <p class="frase">${esc(p.frase)}</p>
         <p class="lead">${esc(p.descripcion)}</p>
-        <div class="acts"><a class="btn btn-ac" href="${wa(p.mensaje)}" target="_blank" rel="noopener">${esc(p.cta)}${ico("arrow")}</a></div>
+        <div class="acts"><a class="btn btn-ac" href="${wa(msgDe(k))}" target="_blank" rel="noopener">${esc(p.cta)}${ico("arrow")}</a></div>
       </div>
       <div class="art">${shiny(iso(k), "Isotipo de " + p.nombre)}</div>
     </div></section>
 
     <section style="padding-top:clamp(40px,6vw,80px)"><div class="wrap">
       <div class="sec-head rv"><span class="kick">Servicios</span><h2>Qué hacemos en ${esc(corto(k))}</h2></div>
-      <div class="svc-list rv">${p.servicios.map(([t, d], j) => `<div class="svc"><span class="ic">${ico(SVC_ICO[k][j])}</span><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></div>`).join("")}</div>
+      <div class="svc-list rv">${p.servicios.map(([t, d], j) => `<div class="svc"><span class="ic">${ico(SVC_ICO[k][j])}</span><div><h3>${esc(t)}</h3><p>${esc(d)}</p><a class="link svc-wa" href="${wa(fill(M.servicio, {marca: marca(k), servicio: t}))}" target="_blank" rel="noopener">Consultar este servicio${ico("arrowup")}</a></div></div>`).join("")}</div>
       ${k === "academy" || k === "soluciones" ? extra : ""}
     </div></section>
 
@@ -281,7 +285,7 @@ const pilarPage = k => () => {
       </div>
     </div></section>
 
-    ${cta(`Hablemos de tu ${{lab: "pieza", store: "equipo", academy: "formación", soluciones: "proyecto"}[k]}`, "Respondemos por WhatsApp. Cuéntanos qué necesitas y te damos una propuesta.", esc(p.cta), p.mensaje, k)}`
+    ${cta(`Hablemos de tu ${{lab: "pieza", store: "equipo", academy: "formación", soluciones: "proyecto"}[k]}`, "Respondemos por WhatsApp. Cuéntanos qué necesitas y te damos una propuesta.", esc(p.cta), msgDe(k), k)}`
   };
 };
 ORDEN.forEach(k => PAGES[k] = pilarPage(k));
@@ -302,7 +306,7 @@ PAGES.proyectos = () => ({
       ${T.proyectos.map(([k, t]) => `<article class="proj p-${k} rv" data-k="${k}"><div class="ph"><em>Próximamente</em><img src="${isoS(k)}" alt=""></div><div class="t"><small>${esc(P[k].nombre)}</small><h3>${esc(t)}</h3></div></article>`).join("")}
     </div>
   </div></section>
-  ${cta("¿Quieres que tu proyecto esté aquí?", "Cuéntanos tu idea y empecemos.", "Escríbenos por WhatsApp", "Hola Yagrom Holdings, tengo un proyecto.")}`
+  ${cta("¿Quieres que tu proyecto esté aquí?", "Cuéntanos tu idea y empecemos.", "Escríbenos por WhatsApp", msgDe("proyectos"))}`
 });
 
 PAGES.contacto = () => {
@@ -323,13 +327,13 @@ PAGES.contacto = () => {
         <div class="f"><label for="fPil">¿Con qué te ayudamos?</label>
           <select id="fPil">${ORDEN.map(k => `<option value="${k}">${esc(P[k].nombre)}: ${esc(P[k].area.toLowerCase())}</option>`).join("")}<option value="holdings">Otro tema</option></select></div>
         <div class="f"><label for="fMsg">Mensaje</label><textarea id="fMsg" placeholder="Cuéntanos qué necesitas, para cuándo y en qué cantidad."></textarea></div>
-        <a class="btn btn-gold" id="fSend" href="${wa()}" target="_blank" rel="noopener">Enviar por WhatsApp${ico("arrow")}</a>
+        <a class="btn btn-gold" id="fSend" href="${wa(msgDe("general"))}" target="_blank" rel="noopener">Enviar por WhatsApp${ico("arrow")}</a>
       </form>
       <div style="display:grid;gap:20px">
         <div class="card rv">
           <h3>WhatsApp y llamadas</h3>
           <p class="big-num metal-gold">${fono(C.whatsapp)}</p>
-          <a class="link" href="${wa("Hola Yagrom Holdings")}" target="_blank" rel="noopener">Abrir chat${ico("arrowup")}</a>
+          <a class="link" href="${wa(msgDe("general"))}" target="_blank" rel="noopener">Abrir chat${ico("arrowup")}</a>
         </div>
         <div class="card rv">
           <h3>Formas de pago</h3>
@@ -369,7 +373,7 @@ document.getElementById("pie").innerHTML = `
       <div><h4>Pilares</h4><ul>${ORDEN.map(k => `<li><a href="#${k}">${esc(P[k].nombre)}</a></li>`).join("")}</ul></div>
       <div><h4>Corporación</h4><ul><li><a href="#nosotros">Nosotros</a></li><li><a href="#proyectos">Proyectos</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
       <div><h4>Contacto</h4><ul>
-        <li><a href="${wa()}" target="_blank" rel="noopener">WhatsApp ${fono(C.whatsapp)}</a></li>
+        <li><a href="${wa(msgDe("general"))}" target="_blank" rel="noopener">WhatsApp ${fono(C.whatsapp)}</a></li>
         <li><a href="#contacto">Yape ${fono(C.pagos.yape.numero)}</a></li>
         <li><a href="#contacto">Plin ${fono(C.pagos.plin.numero)}</a></li>
         ${Object.entries(C.redes.dayamix).filter(([, u]) => u).map(([r, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">DAYAMIX en ${NOMBRE_RED[r]}</a></li>`).join("")}
@@ -446,8 +450,7 @@ function wireForm() {
   const f = document.getElementById("form"); if (!f) return;
   const upd = () => {
     const k = f.fPil.value, nom = f.fNom.value.trim(), msg = f.fMsg.value.trim();
-    const dest = k === "holdings" ? "Yagrom Holdings" : P[k].nombre;
-    document.getElementById("fSend").href = wa(`Hola ${dest}${nom ? `, soy ${nom}` : ""}.${msg ? " " + msg : ""}`);
+        document.getElementById("fSend").href = wa(fill(M.formulario || "Hola, {marca}. {nombre}{mensaje}", {marca: marca(k), nombre: nom ? `Soy ${nom}. ` : "", mensaje: msg || "Me gustaría recibir información, por favor."}));
   };
   f.addEventListener("input", upd); f.addEventListener("submit", e => e.preventDefault()); upd();
 }
@@ -521,7 +524,7 @@ function render() {
   metaDesc.content = pg.desc || defDesc;
   document.body.className = pg.cls || "";
   document.querySelectorAll("nav a").forEach(a => a.getAttribute("href") === "#" + id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  document.getElementById("wa").href = wa(ORDEN.includes(id) ? P[id].mensaje : "Hola Yagrom Holdings, quiero hacer una consulta.");
+  document.getElementById("wa").href = wa(msgDe(ORDEN.includes(id) ? id : "general"));
   nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false");
   window.scrollTo({top: 0, behavior: "instant"});
   initDemo(); wireForm();
