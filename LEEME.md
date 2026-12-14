@@ -1,5 +1,13 @@
 # Web de Yagrom Holdings · versión 2 (rediseño visual)
 
+## Versión 3 "lujo" (diciembre 2026)
+- **Paleta**: azul medianoche `#050C1C` como fondo, azul marino de marca `#0F2240`, oro champán (`#FBF3DA`, `#EAD08A`, `#D4AF37`, `#B08D2A`) y platino (`#F4F6F9`, `#C3CAD4`). Secciones claras en marfil `#F6F1E7` con texto `#0F2240` y oro oscuro `#7A5E10` para textos dorados.
+- **Acentos de pilar** (sobre oscuro / sobre marfil): Lab `#F59A45`/`#C2410C`, Store `#4FA3F7`/`#1D5FBF`, Academy `#3FC27F`/`#137A3A`, Soluciones `#A98BFA`/`#6D28D9`, Digi Lab `#2DD4E6`/`#0E7490`, Pixelab `#F25CA8`/`#BE185D`. Todos pasan contraste AA (4.5:1 o más) para texto. El oro de marca `#D4AF37` nunca va como texto sobre blanco o marfil.
+- **Tipografía**: Montserrat (variable, ligera en títulos) + Cormorant Garamond cursiva para las palabras destacadas. Para destacar una palabra en un título, enciérrala en `<em>...</em>`. Las fuentes están dentro del sitio (`assets/fuentes`), no dependen de Google.
+- **Secciones claras**: agrega `class="claro"` a una `<section>` para pasarla a marfil; los colores se ajustan solos.
+- **Animaciones**: títulos que suben palabra por palabra, entradas lentas con curva "expo", paneles de pilares que se iluminan al llegar, botones con atracción magnética sutil, cabecera que se esconde al bajar. Todo se apaga si el dispositivo pide "reducir movimiento".
+- **Rendimiento**: fondos de los paneles se descargan solo al acercarse, isotipos del hexágono en tamaño mediano, menos partículas en celulares.
+
 ## Qué cambió en la v2 (diciembre 2026)
 - Portada con trazos de circuito dorados animados que conectan el isotipo con los seis pilares (un pilar por vértice del hexágono).
 - Logos con brillo metálico que los recorre (efecto CSS con máscara, sin imágenes extra).
