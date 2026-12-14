@@ -1,7 +1,7 @@
 # Web de Yagrom Holdings · versión 2 (rediseño visual)
 
 ## Qué cambió en la v2 (diciembre 2026)
-- Portada con trazos de circuito dorados animados que conectan el isotipo con los cuatro pilares.
+- Portada con trazos de circuito dorados animados que conectan el isotipo con los seis pilares (un pilar por vértice del hexágono).
 - Logos con brillo metálico que los recorre (efecto CSS con máscara, sin imágenes extra).
 - Pilares en paneles grandes que se desplazan de lado al bajar (solo en computadoras; en celular se apilan).
 - Íconos de línea para cada servicio (Lucide, licencia ISC, en `js/iconos.js`).
