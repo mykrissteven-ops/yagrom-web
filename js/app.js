@@ -16,7 +16,7 @@ const iso = k => `assets/marca/${k}.webp`;
 const isoS = k => `assets/marca/${k}-sm.webp`;
 const abs = u => new URL(u, location.href).href;
 /* Fondo animado (imagen isométrica de cada marca): se mueve lento, reacciona al mouse y al desplazamiento */
-const fondo = k => `<div class="bgfx" aria-hidden="true" style="--img:url('${abs(`assets/fondos/${k}${innerWidth < 900 ? "-m" : ""}.webp`)}')"><i></i><div class="motes">${Array.from({length: 14}, (_, i) => `<b style="--x:${(i * 53) % 100}%;--d:${9 + (i * 7) % 9}s;--t:-${(i * 3.1) % 12}s;--s:${4 + (i * 5) % 7}px"></b>`).join("")}</div></div>`;
+const fondo = k => `<div class="bgfx" aria-hidden="true" style="--img:url('${abs(`assets/fondos/${k}${innerWidth < 900 ? "-m" : ""}.webp`)}')"><i></i><div class="motes">${Array.from({length: innerWidth < 900 ? 7 : 12}, (_, i) => `<b style="--x:${(i * 53) % 100}%;--d:${9 + (i * 7) % 9}s;--t:-${(i * 3.1) % 12}s;--s:${4 + (i * 5) % 7}px"></b>`).join("")}</div></div>`;
 const corto = k => P[k].nombre.replace("Yagrom ", "");
 const ico = (k, cls = "ico") => IC[k] ? `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>` : "";
 /* Logo con brillo metálico: la máscara usa la forma del mismo SVG */
@@ -80,7 +80,7 @@ const heroStage = () => `
       ${[...TRAZOS.side, ...TRAZOS.main].map((d, i) => `<circle class="pulse" r="2.4"><animateMotion dur="${2.6 + (i % 3) * .5}s" begin="${1.6 + i * .37}s" repeatCount="indefinite" path="${d}"/></circle>`).join("")}
     </svg>
     <span class="core float" id="core">${shiny(iso("holdings"), "Isotipo de Yagrom Holdings: cubo isométrico entrelazado en oro y plata dentro de un hexágono")}</span>
-    ${ORDEN.map((k, i) => `<a class="orb o${i + 1} p-${k}" href="#${k}">${shiny(iso(k))}<span>${esc(corto(k))}</span></a>`).join("")}
+    ${ORDEN.map((k, i) => `<a class="orb o${i + 1} p-${k}" href="#${k}">${shiny(`assets/marca/${k}-md.webp`)}<span>${esc(corto(k))}</span></a>`).join("")}
   </div>`;
 
 const TICKER = [["printer", "lab", "Impresión 3D"], ["scan", "store", "Visión artificial"], ["milk", "academy", "Cursos de lácteos"], ["shield", "soluciones", "Manuales BPM y HACCP"], ["warehouse", "digilab", "Control de almacén"], ["megaphone", "pixelab", "Anuncios en redes"],
@@ -96,10 +96,10 @@ const ruta = pasos => pasos.map(([k, v, d], i) => `<a class="paso p-${k}" href="
 const panel = (k, i) => {
   const p = P[k];
   return `
-  <article class="panel p-${k}" style="--bg:url('${abs(`assets/fondos/${k}-m.webp`)}')">
+  <article class="panel p-${k}" data-bg="${abs(`assets/fondos/${k}-m.webp`)}">
     <div>
-      <div class="num">0${i + 1} de 0${ORDEN.length} · ${esc(p.area)}</div>
-      <h3>${esc(p.nombre)}</h3>
+      <div class="num"><b>0${i + 1}</b>${esc(p.area)}</div>
+      <h3>Yagrom <strong>${esc(corto(k))}</strong></h3>
       <p class="frase">${esc(p.frase)}</p>
       <ul>${p.servicios.slice(0, 4).map(([t], j) => `<li>${ico(SVC_ICO[k][j])}${esc(t)}</li>`).join("")}</ul>
       <a class="btn btn-ac" href="#${k}">Conoce ${esc(corto(k))}${ico("arrow")}</a>
@@ -118,7 +118,7 @@ PAGES.inicio = () => ({
   <section class="hero" id="hero">${fondo("holdings")}<div class="wrap">
     <div>
       <span class="loc h-in">${ico("pin")}Juliaca, San Román, Puno</span>
-      <h1 class="metal h-in">Tecnología que se aprende, se crea y se resuelve</h1>
+      <h1 class="metal h-in" id="h1">Tecnología que se <em>aprende</em>, se <em>crea</em> y se <em>resuelve</em></h1>
       <p class="lead h-in">${esc(T.holding.quienes)}</p>
       <div class="acts h-in">
         <a class="btn btn-gold" href="#pilares" id="verPilares">Conoce los seis pilares${ico("arrow")}</a>
@@ -134,7 +134,7 @@ PAGES.inicio = () => ({
   <section class="pillars" id="pilares">
     <div class="wrap"><div class="sec-head rv">
       <span class="kick">Seis pilares, una sola corporación</span>
-      <h2>Los seis lados de un mismo hexágono</h2>
+      <h2>Los seis lados de un <em>mismo hexágono</em></h2>
       <p class="lead">Cada pilar es un lado de nuestro logo: tiene su especialidad, pero todos trabajan juntos. Fabricamos, equipamos, enseñamos, asesoramos, digitalizamos y comunicamos. Elige por dónde empezar.</p>
     </div></div>
     <div class="hwrap" id="hwrap">
@@ -143,7 +143,7 @@ PAGES.inicio = () => ({
     </div>
   </section>
 
-  <section class="band"><div class="iso-bg"></div><div class="wrap">
+  <section class="claro"><div class="iso-bg"></div><div class="wrap">
     <span class="kick rv">Lo que nos diferencia</span>
     <div class="diff">
       <div class="rv">
@@ -162,13 +162,13 @@ PAGES.inicio = () => ({
 
   <section><div class="wrap">
     <div class="sec-head rv"><span class="kick">Una ruta completa</span>
-    <h2>Del aula al prototipo, del prototipo a la tesis</h2>
+    <h2>Del aula al prototipo, del prototipo <em>a la tesis</em></h2>
     <p class="lead">Un estudiante puede llevar un curso en Academy, fabricar su prototipo en Lab, comprar sus sensores en Store y recibir acompañamiento en su tesis con Soluciones. Todo con el mismo equipo.</p></div>
     <div class="ruta rv"><div class="rail"><b></b></div>
       ${ruta(T.holding.ruta)}
     </div>
     <div class="sec-head rv" style="margin-top:clamp(64px,8vw,110px)"><span class="kick">Para tu negocio de alimentos</span>
-    <h2>Del manual BPM al cliente que vuelve</h2>
+    <h2>Del manual BPM al <em>cliente que vuelve</em></h2>
     <p class="lead">Un restaurante, una pollería o un almacén puede ordenar su documentación sanitaria con Soluciones, digitalizar su gestión con Digi Lab, capacitar a su personal en Academy y atraer más clientes con Pixelab.</p></div>
     <div class="ruta rv"><div class="rail"><b style="background:linear-gradient(90deg,${T.holding.rutaNegocio.map(([k]) => `var(--${k})`).join(",")})"></b></div>
       ${ruta(T.holding.rutaNegocio)}
@@ -177,7 +177,7 @@ PAGES.inicio = () => ({
 
   <section class="band"><div class="wrap">
     <div class="sec-head rv"><span class="kick">Desde Juliaca para el sur del Perú</span>
-      <h2>Cerca de ti, en Puno</h2>
+      <h2>Cerca de ti, <em>en Puno</em></h2>
       <p class="lead">Impresión 3D en Juliaca, sensores para la industria alimentaria, cursos aplicados, asesoría de tesis, software para negocios de alimentos y marketing digital en Puno, con atención directa por WhatsApp. Así crecemos:</p>
     </div>
     <div class="horizon rv">
@@ -195,16 +195,16 @@ PAGES.nosotros = () => ({
   html: `
   <section class="phero">${fondo("holdings")}<div class="corners"></div><div class="wrap">
     <div><span class="kick">Nosotros</span>
-    <h1 class="metal">Ingeniería aplicada, hecha en Juliaca</h1>
+    <h1 class="metal">Ingeniería aplicada, <em>hecha en Juliaca</em></h1>
     <p class="lead">${esc(T.holding.quienes)}</p>
     <p class="mute">${esc(T.holding.origen)}</p></div>
     <div class="art">${shiny(iso("holdings"), "Isotipo de Yagrom Holdings")}</div>
   </div></section>
 
-  <section style="padding-top:0"><div class="wrap">${mv(T.holding.mision, T.holding.vision, "2032", "región sur del Perú")}</div></section>
+  <section class="claro"><div class="wrap">${mv(T.holding.mision, T.holding.vision, "2032", "región sur del Perú")}</div></section>
 
-  <section class="band"><div class="wrap">
-    <div class="sec-head rv"><span class="kick">Valores</span><h2>Cómo trabajamos</h2></div>
+  <section class="claro"><div class="wrap">
+    <div class="sec-head rv"><span class="kick">Valores</span><h2>Cómo <em>trabajamos</em></h2></div>
     <div class="values rv">${T.holding.valores.map(([v, d], i) => `<div class="val">${ico(VAL_ICO[i])}<h3>${esc(v)}</h3><p>${esc(d)}</p></div>`).join("")}</div>
   </div></section>
 
@@ -218,7 +218,7 @@ PAGES.nosotros = () => ({
   </div></section>` : ""}
 
   <section class="band"><div class="wrap">
-    <div class="sec-head rv"><span class="kick">Organización</span><h2>Organigrama y flujo de atención</h2>
+    <div class="sec-head rv"><span class="kick">Organización</span><h2>Organigrama y <em>flujo de atención</em></h2>
     <p class="lead">Así se organiza la corporación y así recorre un pedido desde que llega por WhatsApp hasta la entrega.</p></div>
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="true" data-chart="organigrama">Organigrama</button>
@@ -245,7 +245,7 @@ const pilarPage = k => () => {
     store: `
     <section class="band"><div class="wrap grid2">
       <div class="sec-head rv"><span class="kick">Así funciona un sensor de color</span>
-        <h2>El color de la madurez, en números</h2>
+        <h2>El color de la madurez, <em>en números</em></h2>
         <p class="lead">Nuestros sensores y sistemas de visión artificial traducen el color de un fruto a valores medibles en RGB, CIELAB y HSV. Mueve el control para ver cómo cambian.</p>
         <p class="mute" style="font-size:14px">Demostración ilustrativa: los valores se calculan en tu pantalla, no provienen de un equipo real.</p>
       </div>
@@ -284,14 +284,14 @@ const pilarPage = k => () => {
     </div></section>
 
     <section style="padding-top:clamp(40px,6vw,80px)"><div class="wrap">
-      <div class="sec-head rv"><span class="kick">Servicios</span><h2>Qué hacemos en ${esc(corto(k))}</h2></div>
+      <div class="sec-head rv"><span class="kick">Servicios</span><h2>Qué hacemos en <em>${esc(corto(k))}</em></h2></div>
       <div class="svc-list rv">${p.servicios.map(([t, d], j) => `<div class="svc"><span class="ic">${ico(SVC_ICO[k][j])}</span><div><h3>${esc(t)}</h3><p>${esc(d)}</p><a class="link svc-wa" href="${wa(fill(M.servicio, {marca: marca(k), servicio: t}))}" target="_blank" rel="noopener">Consultar este servicio${ico("arrowup")}</a></div></div>`).join("")}</div>
       ${banda ? "" : extra}
     </div></section>
 
     ${banda ? extra : ""}
 
-    <section${banda ? "" : ' class="band"'}><div class="wrap">
+    <section class="claro"><div class="wrap">
       ${mv(p.mision, p.vision, p.horizonte, p.alcance)}
       <div class="rv" style="margin-top:44px">
         ${red ? `<h3>Síguenos</h3><div class="social">${red}</div>` : `<p class="mute">Redes sociales de ${esc(p.nombre)}: próximamente.</p>`}
@@ -309,7 +309,7 @@ PAGES.proyectos = () => ({
   title: "Proyectos · Yagrom Holdings",
   html: `
   <section class="phero simple">${fondo("holdings")}<div class="corners"></div><div class="wrap"><div>
-    <span class="kick">Portafolio</span><h1 class="metal">Proyectos</h1>
+    <span class="kick">Portafolio</span><h1 class="metal">Nuestros <em>proyectos</em></h1>
     <p class="lead">Lo que fabricamos, equipamos, enseñamos, documentamos, digitalizamos y comunicamos en los seis pilares. Muy pronto publicaremos aquí nuestros trabajos.</p>
   </div></div></section>
   <section style="padding-top:0"><div class="wrap">
@@ -330,7 +330,7 @@ PAGES.contacto = () => {
     title: "Contacto · Yagrom Holdings, Juliaca, Puno",
     html: `
   <section class="phero simple">${fondo("holdings")}<div class="corners"></div><div class="wrap"><div>
-    <span class="kick">Contacto</span><h1 class="metal">Conversemos</h1>
+    <span class="kick">Contacto</span><h1 class="metal"><em>Conversemos</em></h1>
     <p class="lead">Escríbenos y te derivamos al pilar indicado. La forma más rápida es WhatsApp.</p>
   </div></div></section>
   <section style="padding-top:0"><div class="wrap">
@@ -471,25 +471,58 @@ function wireForm() {
 }
 
 /* ---------- Animaciones con GSAP ---------- */
+/* Divide un título en palabras con máscara (sin librerías extra). Respeta <em> y demás etiquetas. */
+function splitWords(el) {
+  if (el.classList.contains("split")) return el.querySelectorAll(".w>span");
+  const walk = n => [...n.childNodes].forEach(c => {
+    if (c.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(t => {
+        if (!t) return;
+        if (/^\s+$/.test(t)) { frag.append(" "); return; }
+        const w = document.createElement("span"); w.className = "w";
+        const i = document.createElement("span"); i.textContent = t; w.append(i); frag.append(w);
+      });
+      c.replaceWith(frag);
+    } else if (c.nodeType === 1) walk(c);
+  });
+  walk(el); el.classList.add("split");
+  return el.querySelectorAll(".w>span");
+}
+
 let mm = null;
 function animate(id) {
   main.querySelectorAll("[data-count]").forEach(el => { if (!anim) countUp(el); });
   if (!anim) return;
   mm = G.matchMedia();
+  const EASE = "expo.out";
 
-  /* Entrada de la portada: una sola secuencia orquestada */
+  /* Títulos principales: las palabras suben desde su máscara */
+  const h1 = main.querySelector("h1");
+  if (h1) {
+    const words = splitWords(h1);
+    G.from(words, {yPercent: 115, rotate: 4, duration: 1.4, stagger: .055, ease: EASE, delay: .1, clearProps: "transform"});
+  }
+
+  /* Entrada de la portada: una sola secuencia orquestada, lenta y precisa */
   const stage = document.getElementById("stage");
   if (stage) {
-    const tl = G.timeline({defaults: {ease: "power3.out"}});
-    tl.from(".h-in", {y: 30, opacity: 0, duration: .9, stagger: .1})
-      .from("#core", {scale: .7, opacity: 0, duration: 1.2, ease: "expo.out"}, .1);
+    const tl = G.timeline({defaults: {ease: EASE}});
+    tl.from(".hero .h-in:not(h1)", {y: 24, opacity: 0, duration: 1.3, stagger: .12}, .35)
+      .from("#core", {scale: .82, opacity: 0, duration: 1.8}, .15);
     stage.querySelectorAll("path.tr").forEach(p => { const L = p.getTotalLength(); G.set(p, {strokeDasharray: L, strokeDashoffset: L}); });
-    tl.to(stage.querySelectorAll("path.tr"), {strokeDashoffset: 0, duration: 1, stagger: .05, ease: "power2.inOut"}, .5)
-      .from(stage.querySelectorAll(".node"), {scale: 0, transformOrigin: "50% 50%", duration: .4, stagger: .04}, 1.2)
-      .from(".orb", {y: 20, opacity: 0, duration: .8, stagger: .1, ease: "back.out(1.7)"}, .9)
-      .from(".traces .faint", {opacity: 0, duration: 1.2}, .6);
-    /* Paralaje suave del logo al bajar */
-    G.to("#core", {yPercent: 18, ease: "none", scrollTrigger: {trigger: "#hero", start: "top top", end: "bottom top", scrub: true}});
+    tl.to(stage.querySelectorAll("path.tr"), {strokeDashoffset: 0, duration: 1.6, stagger: .06, ease: "power2.inOut"}, .7)
+      .from(stage.querySelectorAll(".node"), {scale: 0, transformOrigin: "50% 50%", duration: .7, stagger: .05}, 1.6)
+      .from(".orb", {y: 18, opacity: 0, duration: 1.3, stagger: .09}, 1.1)
+      .from(".traces .faint", {opacity: 0, duration: 2}, .8);
+    /* Paralaje en capas: el logo baja lento y el texto se desvanece al salir */
+    G.to("#core", {yPercent: 16, ease: "none", scrollTrigger: {trigger: "#hero", start: "top top", end: "bottom top", scrub: 1}});
+    G.to(".hero .wrap>div:first-child", {yPercent: -10, opacity: .2, ease: "none", scrollTrigger: {trigger: "#hero", start: "top top", end: "bottom top", scrub: 1}});
+  } else {
+    const ph = main.querySelector(".phero .wrap>div:first-child");
+    if (ph) G.from([...ph.children].filter(c => c.tagName !== "H1"), {y: 22, opacity: 0, duration: 1.3, stagger: .1, ease: EASE, delay: .3});
+    const art = main.querySelector(".phero .art");
+    if (art) G.from(art, {scale: .86, opacity: 0, duration: 1.8, ease: EASE, delay: .2});
   }
 
   /* Pilares: desplazamiento horizontal fijado en pantallas grandes */
@@ -499,29 +532,48 @@ function animate(id) {
     const dist = () => track.scrollWidth - innerWidth;
     const bars = main.querySelectorAll(".hprog b");
     const tw = G.to(track, {x: () => -dist(), ease: "none", scrollTrigger: {
-      trigger: "#hwrap", pin: true, scrub: .8, start: "top top", end: () => "+=" + dist(), invalidateOnRefresh: true,
+      trigger: "#hwrap", pin: true, scrub: 1.2, start: "top top", end: () => "+=" + dist(), invalidateOnRefresh: true,
       onUpdate: s => bars.forEach((b, i) => G.set(b, {scaleX: Math.min(1, Math.max(0, s.progress * bars.length - i))}))
     }});
-    main.querySelectorAll(".panel .art").forEach(a => G.fromTo(a, {rotate: -8, scale: .9}, {rotate: 0, scale: 1, ease: "none",
-      scrollTrigger: {trigger: a.closest(".panel"), containerAnimation: tw, start: "left right", end: "center center", scrub: true}}));
+    main.querySelectorAll(".panel").forEach(pn => {
+      const st = {trigger: pn, containerAnimation: tw, scrub: true};
+      /* El panel que entra se ilumina; el isotipo gira hasta asentarse y el texto llega un poco después */
+      G.fromTo(pn, {opacity: .45}, {opacity: 1, ease: "none", scrollTrigger: {...st, start: "left 95%", end: "left 45%"}});
+      G.fromTo(pn.querySelector(".art"), {rotate: -6, scale: .88, xPercent: 18}, {rotate: 0, scale: 1, xPercent: 0, ease: "none", scrollTrigger: {...st, start: "left right", end: "center center"}});
+      G.fromTo(pn.firstElementChild, {xPercent: 10}, {xPercent: 0, ease: "none", scrollTrigger: {...st, start: "left right", end: "left 30%"}});
+    });
     return () => document.body.classList.remove("is-h");
+  });
+
+  /* Títulos de sección: palabras con máscara cuando entran en pantalla */
+  main.querySelectorAll(".sec-head h2, .cta-box h2, .dmx h2").forEach(h => {
+    const words = splitWords(h);
+    G.from(words, {yPercent: 115, rotate: 3, duration: 1.3, stagger: .045, ease: EASE, clearProps: "transform",
+      scrollTrigger: {trigger: h, start: "top 88%", once: true}});
   });
 
   /* Apariciones por grupos (no elemento por elemento) */
   ST.batch(main.querySelectorAll(".rv"), {start: "top 88%", once: true,
-    onEnter: els => G.to(els, {opacity: 1, y: 0, duration: .9, stagger: .08, ease: "power3.out",
+    onEnter: els => G.to(els, {opacity: 1, y: 0, duration: 1.3, stagger: .1, ease: EASE,
       onStart: () => els.forEach(el => el.querySelectorAll("[data-count]").forEach(countUp))})});
 
   /* Ruta: la línea se llena al avanzar */
-  main.querySelectorAll(".ruta").forEach(r => G.fromTo(r.querySelector(".rail b"), {scaleX: 0}, {scaleX: 1, ease: "none", scrollTrigger: {trigger: r, start: "top 75%", end: "bottom 55%", scrub: true}}));
+  main.querySelectorAll(".ruta").forEach(r => G.fromTo(r.querySelector(".rail b"), {scaleX: 0}, {scaleX: 1, ease: "none", scrollTrigger: {trigger: r, start: "top 75%", end: "bottom 55%", scrub: 1}}));
 
   /* Fondo: baja más lento que el contenido (paralaje) */
   const bg = main.querySelector(".bgfx");
-  if (bg) G.to(bg, {yPercent: 22, ease: "none", scrollTrigger: {trigger: bg.parentElement, start: "top top", end: "bottom top", scrub: true}});
+  if (bg) G.to(bg, {yPercent: 22, ease: "none", scrollTrigger: {trigger: bg.parentElement, start: "top top", end: "bottom top", scrub: 1}});
 
-  /* Isotipo de las páginas de pilar: leve giro al bajar */
+  /* Isotipo de las páginas de pilar: baja lento al desplazarse */
   const art = main.querySelector(".phero .art");
-  if (art) G.to(art, {yPercent: 14, ease: "none", scrollTrigger: {trigger: ".phero", start: "top top", end: "bottom top", scrub: true}});
+  if (art) G.to(art, {yPercent: 14, ease: "none", scrollTrigger: {trigger: ".phero", start: "top top", end: "bottom top", scrub: 1}});
+
+  /* Botones principales con atracción magnética sutil (solo mouse) */
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) main.querySelectorAll(".btn-gold, .btn-ac").forEach(b => {
+    const qx = G.quickTo(b, "x", {duration: .8, ease: "power3"}), qy = G.quickTo(b, "y", {duration: .8, ease: "power3"});
+    b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); qx((e.clientX - r.left - r.width / 2) * .18); qy((e.clientY - r.top - r.height / 2) * .28); });
+    b.addEventListener("pointerleave", () => { qx(0); qy(0); });
+  });
 
   ST.refresh();
 }
@@ -546,8 +598,17 @@ function render() {
   main.querySelectorAll('a[href="#pilares"]').forEach(a => a.addEventListener("click", e => {
     e.preventDefault(); document.getElementById("pilares").scrollIntoView({behavior: reduce ? "auto" : "smooth"});
   }));
+  lazyBg();
   animate(id);
   onScroll();
+}
+/* Fondos de los paneles: se descargan solo cuando el panel está por aparecer (ahorra datos en celulares) */
+function lazyBg() {
+  const els = main.querySelectorAll("[data-bg]");
+  const set = el => { el.style.setProperty("--bg", `url('${el.dataset.bg}')`); el.removeAttribute("data-bg"); };
+  if (!("IntersectionObserver" in window)) return els.forEach(set);
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { set(e.target); io.unobserve(e.target); } }), {rootMargin: "600px 1200px"});
+  els.forEach(el => io.observe(el));
 }
 const go = () => document.startViewTransition && !reduce ? document.startViewTransition(render) : render();
 
@@ -581,8 +642,12 @@ main.addEventListener("pointermove", e => {
   h.style.setProperty("--mx", (e.clientX - r.left) + "px"); h.style.setProperty("--my", (e.clientY - r.top) + "px");
 });
 
+let lastY = 0;
 function onScroll() {
-  header.classList.toggle("solid", scrollY > 30 || nav.classList.contains("open"));
+  const y = scrollY, open = nav.classList.contains("open");
+  header.classList.toggle("solid", y > 30 || open);
+  if (!reduce) header.classList.toggle("hide", y > lastY && y > 400 && !open && !header.contains(document.activeElement));
+  lastY = y;
   const max = document.documentElement.scrollHeight - innerHeight;
   bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
 }
