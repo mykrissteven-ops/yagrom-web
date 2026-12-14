@@ -66,7 +66,9 @@ const FRASES = {
 };
 
 const raiz = document.body;
-if (!raiz || sessionStorage.getItem("gato-off") === "1") return;
+const memo = {get: k => { try { return sessionStorage.getItem(k); } catch { return null; } },
+              set: (k, v) => { try { sessionStorage.setItem(k, v); } catch {} }};
+if (!raiz || memo.get("gato-off") === "1") return;
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const tactil = matchMedia("(hover: none)").matches;
@@ -167,7 +169,7 @@ $(".gato-otra").addEventListener("click", () => hablar());
 $(".gato-min").addEventListener("click", () => { clearTimeout(tCerrar); set("asomado"); });
 $(".gato-x").addEventListener("click", () => {
   clearTimeout(tCerrar); clearTimeout(tAbrir); set("oculto");
-  sessionStorage.setItem("gato-off", "1");
+  memo.set("gato-off", "1");
   setTimeout(() => el.remove(), 700);
 });
 /* Si lees la nube con el mouse encima, no se cierra */
