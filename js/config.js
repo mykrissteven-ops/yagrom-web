@@ -43,6 +43,8 @@ window.YAGROM_CONFIG = {
     store:      "Hola, Yagrom Store. Vi su página web y me interesa un equipo o sensor para mi proyecto. ¿Me podrían brindar información sobre disponibilidad y precios?",
     academy:    "Hola, Yagrom Academy. Vi su página web y me interesan sus cursos. ¿Me podrían compartir las próximas fechas, la modalidad y el costo?",
     soluciones: "Hola, Yagrom Soluciones. Vi su página web y necesito asesoría para un trabajo. ¿Podemos coordinar para contarles en qué consiste?",
+    digilab:    "Hola, Yagrom Digi Lab. Vi su página web y me interesa un sistema o una página web para mi negocio. ¿Me podrían orientar sobre cómo trabajan y los costos?",
+    pixelab:    "Hola, Yagrom Pixelab. Vi su página web y quisiera publicitar mi negocio en redes sociales. ¿Me podrían contar cómo trabajan sus campañas y los costos?",
     servicio:   "Hola, {marca}. Vi en su página web el servicio de «{servicio}» y me gustaría recibir más información y una cotización. ¿Me ayudan, por favor?",
     formulario: "Hola, {marca}. {nombre}Les escribo desde su página web. {mensaje}"
   },
@@ -51,7 +53,7 @@ window.YAGROM_CONFIG = {
   whatsapp: "906269840",
   codigoPais: "51",
 
-  // Formas de pago: se muestran igual en los cuatro pilares
+  // Formas de pago: se muestran igual en todos los pilares
   pagos: {
     yape: { numero: "972976438", titular: "" },  // titular: POR CONFIRMAR
     plin: { numero: "991881222", titular: "" },  // titular: POR CONFIRMAR
@@ -69,6 +71,8 @@ window.YAGROM_CONFIG = {
     },
     store:      { instagram: "", facebook: "", tiktok: "" },
     academy:    { instagram: "", facebook: "", tiktok: "" },
-    soluciones: { instagram: "", facebook: "", tiktok: "" }
+    soluciones: { instagram: "", facebook: "", tiktok: "" },
+    digilab:    { instagram: "", facebook: "", tiktok: "" },
+    pixelab:    { instagram: "", facebook: "", tiktok: "" }
   }
 };
