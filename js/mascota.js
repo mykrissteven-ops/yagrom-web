@@ -1,5 +1,5 @@
 /* Yagrom · Mascotas: el gato y la gata ingenieros de alimentos
-   Se turnan al azar en cada página: se asoman de cuerpo completo en la esquina inferior izquierda,
+   Se turnan al azar en cada página: se asoman de cuerpo completo en la esquina inferior derecha, encima del botón de WhatsApp,
    siguen el puntero con los ojos, sueltan una "idea loca" en una nubecita y luego se esconden
    dejando ver solo la cabeza.
 
@@ -128,7 +128,7 @@ el.innerHTML = `
     <p class="gato-txt"></p>
     <button type="button" class="gato-otra">Otra idea loca</button>
   </div>
-  ${figura("gato")}${figura("gata")}
+  <div class="gato-clip">${figura("gato")}${figura("gata")}</div>
   <div class="gato-ctrl">
     <button type="button" class="gato-min" aria-label="Esconder la mascota" title="Esconder">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>

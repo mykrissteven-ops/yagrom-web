@@ -572,39 +572,40 @@ footer h4{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;font-we
 .big-num{font-weight:400;letter-spacing:-.01em}
 
 /* ===== Mascotas: gato y gata ingenieros (js/mascota.js) =====
-   De cuerpo completo y pequeños. Estados: oculto · asomado (solo la cabeza) · habla (cuerpo + nube). */
-.gato{--h:190px;position:fixed;left:14px;bottom:0;z-index:55;height:var(--h);pointer-events:none}
+   Paradas sobre el botón de WhatsApp (esquina inferior derecha). Al esconderse se hunden detrás del botón.
+   Estados: oculto · asomado (solo la cabeza) · habla (cuerpo + nube). */
+.gato{--h:230px;position:fixed;right:26px;bottom:78px;z-index:59;pointer-events:none}
+.gato-clip{overflow:hidden;height:var(--h);padding:0 4px}
 .gato-cuerpo{display:block;height:var(--h);width:calc(var(--h) * var(--ar));padding:0;margin:0;border:0;background:none;cursor:pointer;pointer-events:auto;
-  transform:translateY(110%);transition:transform .9s var(--ease);-webkit-tap-highlight-color:transparent}
+  transform:translateY(102%);transition:transform .9s var(--ease);-webkit-tap-highlight-color:transparent}
 .gato-cuerpo[hidden]{display:none}
-.gato-pose{display:block;position:relative;height:100%;transform-origin:50% 100%;filter:drop-shadow(0 10px 16px rgba(0,0,0,.45))}
+.gato-pose{display:block;position:relative;height:100%;transform-origin:50% 100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
 .gato-pose img,.gato-ojos{height:100%;width:100%;display:block}
 .gato-ojos{position:absolute;inset:0}
-.gato-cuerpo:focus-visible{outline-offset:2px}
-.gato[data-estado=asomado] .gato-cuerpo{transform:translateY(83%)}
-.gato[data-estado=asomado] .gato-cuerpo:hover{transform:translateY(78%)}
-.gato[data-estado=habla] .gato-cuerpo{transform:translateY(-6px)}
+.gato-cuerpo:focus-visible{outline-offset:-4px}
+.gato[data-estado=asomado] .gato-cuerpo{transform:translateY(82%)}
+.gato[data-estado=asomado] .gato-cuerpo:hover{transform:translateY(76%)}
+.gato[data-estado=habla] .gato-cuerpo{transform:none}
 .g-parpado{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0)}
 .g-parpado.on{animation:gParpado .24s ease-in-out}
 @keyframes gParpado{50%{transform:scaleY(1)}}
 
-.gato-nube{position:absolute;left:calc(var(--h) * .5);bottom:calc(var(--h) * .74);width:min(270px,calc(100vw - var(--h) * .5 - 40px));
-  padding:13px 16px 11px;border-radius:16px 16px 16px 4px;pointer-events:auto;
+.gato-nube{position:absolute;right:calc(100% - var(--h) * .12);bottom:calc(var(--h) * .72);width:min(270px,calc(100vw - var(--h) * .5 - 60px));
+  padding:13px 16px 11px;border-radius:16px 16px 4px 16px;pointer-events:auto;
   background:linear-gradient(160deg,rgba(22,48,90,.96),rgba(10,23,48,.97));border:1px solid var(--line2);color:var(--ink);
   box-shadow:0 20px 44px -16px rgba(0,0,0,.6),inset 0 1px 0 rgba(251,243,218,.12);backdrop-filter:blur(10px);
-  opacity:0;visibility:hidden;transform:translateY(8px) scale(.92);transform-origin:0 100%;
+  opacity:0;visibility:hidden;transform:translateY(8px) scale(.92);transform-origin:100% 100%;
   transition:opacity .3s,transform .45s var(--ease),visibility 0s .45s}
-.gato-nube::before{content:"";position:absolute;left:-8px;bottom:12px;width:14px;height:14px;background:#0D1D3B;border-left:1px solid var(--line2);border-bottom:1px solid var(--line2);transform:rotate(45deg);border-radius:0 0 0 4px}
+.gato-nube::before{content:"";position:absolute;right:-8px;bottom:12px;width:14px;height:14px;background:#0D1D3B;border-right:1px solid var(--line2);border-top:1px solid var(--line2);transform:rotate(45deg);border-radius:0 4px 0 0}
 .gato[data-estado=habla] .gato-nube{opacity:1;visibility:visible;transform:none;transition:opacity .4s .35s,transform .55s .35s var(--ease),visibility 0s}
 .gato-n{display:block;font:italic 600 15px/1.1 var(--serif);color:var(--gold2);margin-bottom:4px;letter-spacing:.01em}
 .gato-txt{margin:0 0 6px;font-size:13.5px;line-height:1.48}
 .gato-otra{background:none;border:0;padding:3px 0;font:600 11.5px Montserrat,sans-serif;color:var(--gold2);cursor:pointer;letter-spacing:.04em;text-transform:uppercase;border-bottom:1px solid transparent}
 .gato-otra:hover{border-bottom-color:currentColor}
 
-.gato-ctrl{position:absolute;left:calc(var(--h) * .42);bottom:calc(var(--h) * .17 - 6px);display:flex;gap:5px;pointer-events:auto;opacity:0;transition:opacity .3s,bottom .9s var(--ease)}
-.gato[data-estado=habla] .gato-ctrl{bottom:calc(var(--h) * .74 - 34px);left:calc(var(--h) * .5 + 12px);opacity:0}
-.gato[data-estado=habla]:hover .gato-ctrl,.gato[data-estado=habla]:focus-within .gato-ctrl{opacity:1}
-.gato[data-estado=asomado]:hover .gato-ctrl,.gato[data-estado=asomado]:focus-within .gato-ctrl{opacity:1}
+.gato-ctrl{position:absolute;right:calc(100% - 6px);bottom:4px;display:flex;gap:5px;pointer-events:auto;opacity:0;transition:opacity .3s,bottom .9s var(--ease)}
+.gato[data-estado=habla] .gato-ctrl{bottom:calc(var(--h) * .72 - 36px);right:calc(100% - var(--h) * .12 + 6px)}
+.gato:hover .gato-ctrl,.gato:focus-within .gato-ctrl{opacity:1}
 .gato[data-estado=oculto] .gato-ctrl{display:none}
 .gato-ctrl button{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer;
   background:rgba(5,12,28,.85);border:1px solid var(--line2);color:var(--gold3);backdrop-filter:blur(6px);transition:background .2s}
@@ -612,11 +613,9 @@ footer h4{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;font-we
 .gato-ctrl svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 
 @media(max-width:640px){
-  .gato{--h:128px;left:6px}
-  .gato-nube{left:4px;bottom:calc(var(--h) + 8px);width:min(250px,calc(100vw - 24px))}
-  .gato-nube::before{left:28px;bottom:-8px;transform:rotate(-45deg)}
-  .gato[data-estado=habla] .gato-ctrl{left:calc(var(--h) * .6);bottom:calc(var(--h) * .8)}
+  .gato{--h:150px;right:12px;bottom:80px}
+  .gato-nube{width:min(240px,calc(100vw - var(--h) * .5 - 40px))}
 }
-@media(hover:none){.gato[data-estado=asomado] .gato-ctrl,.gato[data-estado=habla] .gato-ctrl{opacity:1}}
+@media(hover:none){.gato-ctrl{opacity:1}}
 @media(prefers-reduced-motion:reduce){.gato-cuerpo,.gato-nube,.gato-ctrl{transition:none!important}.g-parpado.on{animation:none}}
 @media print{.gato{display:none}}
