@@ -1,5 +1,5 @@
 /* Yagrom · Mascotas: el gato y la gata ingenieros de alimentos
-   Se turnan al azar en cada página: se asoman de cuerpo completo en la esquina inferior izquierda,
+   Se turnan al azar en cada página: se asoman de cuerpo completo en la esquina inferior derecha, encima del botón de WhatsApp,
    siguen el puntero con los ojos, sueltan una "idea loca" en una nubecita y luego se esconden
    dejando ver solo la cabeza.
 
@@ -128,7 +128,7 @@ el.innerHTML = `
     <p class="gato-txt"></p>
     <button type="button" class="gato-otra">Otra idea loca</button>
   </div>
-  ${figura("gato")}${figura("gata")}
+  <div class="gato-clip">${figura("gato")}${figura("gata")}</div>
   <div class="gato-ctrl">
     <button type="button" class="gato-min" aria-label="Esconder la mascota" title="Esconder">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
@@ -178,15 +178,23 @@ const programar = (ms, k) => { clearTimeout(tAbrir); tAbrir = setTimeout(() => h
 function turno(despues) {
   const otro = quien === "gato" ? "gata" : "gato";
   if (Math.random() < .5) return despues();
+  const antes = estado;
   set("oculto");
   setTimeout(() => {
     figs[quien].hidden = true; quien = otro; figs[quien].hidden = false;
-    despues();
+    estado = antes; despues();
   }, reduce ? 0 : 650);
 }
 
-el.addEventListener("click", e => { if (e.target.closest(".gato-cuerpo, .gato-otra")) hablar(); });
-$(".gato-min").addEventListener("click", () => { clearTimeout(tCerrar); set("asomado"); });
+el.addEventListener("click", e => {
+  if (arrastrado) { arrastrado = false; return; }
+  if (e.target.closest(".gato-cuerpo, .gato-otra")) hablar();
+});
+$(".gato-min").addEventListener("click", () => {
+  clearTimeout(tCerrar);
+  if (libre) volverACasa();
+  set("asomado");
+});
 $(".gato-x").addEventListener("click", () => {
   clearTimeout(tCerrar); clearTimeout(tAbrir); set("oculto");
   memo.set("gato-off", "1");
@@ -196,29 +204,35 @@ nube.addEventListener("pointerenter", () => clearTimeout(tCerrar));
 nube.addEventListener("pointerleave", () => { if (estado === "habla") tCerrar = setTimeout(callar, 3000); });
 addEventListener("keydown", e => { if (e.key === "Escape" && estado === "habla") callar(); });
 
-/* Primera aparición y cada cambio de página */
-programar(reduce ? 1500 : 3200);
+/* Cuándo aparece: NO al cargar (para no tapar lo que se lee). Aparece de repente cuando el
+   visitante llega al final de la página, o si se queda quieto un buen rato. Una vez por página. */
+let yaHablo = false, tQuieto = 0;
+const QUIETO = 35000;
+const alFinal = () => scrollY + innerHeight >= document.documentElement.scrollHeight - 160;
+function revisar() {
+  if (yaHablo || bloqueado) return;
+  if (alFinal()) { yaHablo = true; clearTimeout(tQuieto); programar(reduce ? 300 : 900); }
+}
+function quieto() {
+  clearTimeout(tQuieto);
+  if (yaHablo) return;
+  tQuieto = setTimeout(() => { if (!yaHablo && !bloqueado && !document.hidden) { yaHablo = true; hablar(); } }, QUIETO);
+}
+addEventListener("scroll", () => { revisar(); quieto(); }, {passive: true});
+/* Páginas cortas (sin desplazamiento): basta con unos segundos */
+function inicioPagina() {
+  yaHablo = false; quieto();
+  setTimeout(() => { if (!yaHablo && document.documentElement.scrollHeight <= innerHeight + 200) revisar(); }, 7000);
+}
+inicioPagina();
 addEventListener("hashchange", () => {
   if (location.hash === "#pilares") return;
   clearTimeout(tAbrir); clearTimeout(tCerrar);
   if (estado === "habla") set("asomado");
   setTimeout(vigilar, 600);
-  if (bloqueado) return;
-  turno(() => {
-    /* En celular es más discreto: al cambiar de página solo se asoma; habla si lo tocas */
-    if (tactil) setTimeout(() => !bloqueado && set("asomado"), 500);
-    else programar(900);
-  });
+  turno(() => { if (estado !== "oculto") set("asomado"); });
+  inicioPagina();
 });
-
-/* Por apartado: al llegar a un panel de pilar en la portada, comenta sobre él (máx. una vez cada 30 s) */
-const vistos = new Set();
-const ioPanel = "IntersectionObserver" in window && new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting || e.intersectionRatio < .6) return;
-  const k = [...e.target.classList].find(c => c.startsWith("p-"))?.slice(2);
-  if (!k || tactil || vistos.has(k) || Date.now() - ultimo < 30000 || estado === "oculto") return;
-  vistos.add(k); hablar(k);
-}), {threshold: [.6]});
 
 /* No tapar formularios: si hay uno en pantalla, se esconde del todo */
 const enVista = new Set();
@@ -226,16 +240,68 @@ const ioForm = "IntersectionObserver" in window && new IntersectionObserver(es =
   es.forEach(e => e.isIntersecting ? enVista.add(e.target) : enVista.delete(e.target));
   const antes = bloqueado; bloqueado = enVista.size > 0;
   if (bloqueado && !antes) { clearTimeout(tCerrar); clearTimeout(tAbrir); set("oculto"); }
-  if (!bloqueado && antes) set("asomado");
+  if (!bloqueado && antes && yaHablo) set("asomado");
 }, {rootMargin: "0px 0px -10% 0px"});
 function vigilar() {
   if (!ioForm) return;
   ioForm.disconnect(); enVista.clear();
-  if (bloqueado) { bloqueado = false; set("asomado"); }
+  if (bloqueado) { bloqueado = false; if (yaHablo) set("asomado"); }
   document.querySelectorAll("main form, #form").forEach(f => ioForm.observe(f));
-  if (ioPanel) { ioPanel.disconnect(); document.querySelectorAll("main .panel[class*='p-']").forEach(p => ioPanel.observe(p)); }
 }
 setTimeout(vigilar, 800);
+
+/* Arrastrar: toca o haz clic sostenido sobre la mascota y suéltala donde quieras.
+   La posición se recuerda en este navegador. El botón "–" la devuelve a su sitio (sobre WhatsApp). */
+const POS = "gato-pos";
+let libre = false, arrastrado = false;
+const leerPos = () => { try { return JSON.parse(localStorage.getItem(POS)); } catch { return null; } };
+const guardarPos = v => { try { v ? localStorage.setItem(POS, JSON.stringify(v)) : localStorage.removeItem(POS); } catch {} };
+function colocar(x, y) {
+  const r = el.getBoundingClientRect();
+  x = Math.max(4, Math.min(innerWidth - r.width - 4, x));
+  y = Math.max(60, Math.min(innerHeight - r.height - 36, y));
+  el.style.left = x + "px"; el.style.top = y + "px"; el.style.right = "auto"; el.style.bottom = "auto";
+  el.dataset.lado = x + r.width / 2 < innerWidth / 2 ? "der" : "izq";
+  el.dataset.v = y < 210 ? "abajo" : "arriba";
+  return {x, y};
+}
+function soltarLibre(pos) {
+  libre = true; el.dataset.libre = "1";
+  colocar(pos.x * innerWidth, pos.y * innerHeight);
+}
+function volverACasa() {
+  libre = false; delete el.dataset.libre; delete el.dataset.lado; delete el.dataset.v;
+  el.style.left = el.style.top = el.style.right = el.style.bottom = "";
+  guardarPos(null);
+  $(".gato-min").title = "Esconder";
+}
+el.addEventListener("pointerdown", e => {
+  const f = e.target.closest(".gato-cuerpo");
+  if (!f || e.button > 0) return;
+  const r = el.getBoundingClientRect(), ox = e.clientX - r.left, oy = e.clientY - r.top, x0 = e.clientX, y0 = e.clientY;
+  let mov = false;
+  const move = ev => {
+    if (!mov && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 7) return;
+    if (!mov) {
+      mov = true; libre = true; el.dataset.libre = "1"; el.dataset.arrastre = "1";
+      if (estado !== "habla") set("asomado");
+      $(".gato-min").title = "Volver a su sitio";
+    }
+    colocar(ev.clientX - ox, ev.clientY - oy);
+  };
+  const up = () => {
+    removeEventListener("pointermove", move); removeEventListener("pointerup", up); removeEventListener("pointercancel", up);
+    delete el.dataset.arrastre;
+    if (mov) {
+      arrastrado = true; setTimeout(() => arrastrado = false, 50);
+      const r2 = el.getBoundingClientRect();
+      guardarPos({x: r2.left / innerWidth, y: r2.top / innerHeight});
+    }
+  };
+  addEventListener("pointermove", move); addEventListener("pointerup", up); addEventListener("pointercancel", up);
+});
+addEventListener("resize", () => { if (libre) { const p = leerPos(); if (p) colocar(p.x * innerWidth, p.y * innerHeight); } });
+{ const p = leerPos(); if (p) { soltarLibre(p); $(".gato-min").title = "Volver a su sitio"; } }
 
 /* Ojos que siguen al puntero (y el cuerpo se inclina un poquito hacia él) */
 let mx = innerWidth / 2, my = innerHeight / 2, raf = 0;
