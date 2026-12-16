@@ -1,7 +1,8 @@
 /* Yagrom · Contador de vistas escondido
    Cuenta visitas y páginas vistas con Abacus (servicio gratuito de contadores, sin cookies ni datos personales:
-   solo suma números). El panel está escondido: en la página Contacto, toca 5 veces seguidas la etiqueta
-   «Contacto» que está sobre el título «Conversemos» y escribe el código.
+   solo suma números). El panel está escondido: en cualquier página, baja hasta el final y haz 5 clics seguidos
+   sobre el texto «© 2026 Yagrom Holdings» (abajo a la izquierda). Se abre una ventanita: escribe el código y Enter.
+   (También funciona con 5 clics en la etiqueta «Contacto» sobre el título de la página Contacto.)
    - Para no contar tus propias visitas, marca la casilla dentro del panel (vale para ese navegador).
    - El código no se guarda en texto plano: aquí solo está su huella SHA-256. Para cambiarlo, pídeselo a Claude.
    - Ojo: los números en sí no son secretos para alguien que lea el código del sitio; el panel solo los esconde. */
@@ -36,11 +37,13 @@ if (!noContar() && !ss.get("yagrom-visita")) {
 contarVista();
 addEventListener("hashchange", () => { if (location.hash !== "#pilares") contarVista(); });
 
-/* --- Entrada escondida: 5 toques seguidos en la etiqueta «Contacto» --- */
+/* --- Entrada escondida: 5 clics seguidos en el © del pie de página (o en la etiqueta «Contacto») --- */
 let toques = 0, tToques = 0;
 document.addEventListener("click", e => {
-  if (ruta() !== "contacto" || !e.target.closest("main .phero .kick")) return;
-  toques++; clearTimeout(tToques); tToques = setTimeout(() => toques = 0, 4000);
+  const enPie = e.target.closest("#pie .legal span:first-child");
+  const enKick = ruta() === "contacto" && e.target.closest("main .phero .kick");
+  if (!enPie && !enKick) return;
+  toques++; clearTimeout(tToques); tToques = setTimeout(() => toques = 0, 6000);
   if (toques >= 5) { toques = 0; pedirCodigo(); }
 });
 

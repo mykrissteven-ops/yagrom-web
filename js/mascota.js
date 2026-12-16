@@ -207,7 +207,7 @@ addEventListener("keydown", e => { if (e.key === "Escape" && estado === "habla")
 /* Cuándo aparece: NO al cargar (para no tapar lo que se lee). Aparece de repente cuando el
    visitante llega al final de la página, o si se queda quieto un buen rato. Una vez por página. */
 let yaHablo = false, tQuieto = 0;
-const QUIETO = 35000;
+const QUIETO = 30000;
 const alFinal = () => scrollY + innerHeight >= document.documentElement.scrollHeight - 160;
 function revisar() {
   if (yaHablo || bloqueado) return;
