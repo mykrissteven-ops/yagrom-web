@@ -4,12 +4,12 @@
    sobre el texto «© 2026 Yagrom Holdings» (abajo a la izquierda). Se abre una ventanita: escribe el código y Enter.
    (También funciona con 5 clics en la etiqueta «Contacto» sobre el título de la página Contacto.)
    - Para no contar tus propias visitas, marca la casilla dentro del panel (vale para ese navegador).
-   - El código no se guarda en texto plano: aquí solo está su huella SHA-256. Para cambiarlo, pídeselo a Claude.
+   - El código no distingue mayúsculas. No se guarda en texto plano: aquí solo está su huella SHA-256. Para cambiarlo, pídeselo a Claude.
    - Ojo: los números en sí no son secretos para alguien que lea el código del sitio; el panel solo los esconde. */
 (() => {
 "use strict";
 const API = "https://abacus.jasoncameron.dev", NS = "yagrom-holdings-web";
-const HUELLA = "78f5c89ab99bb6492149b419e3d35dddf13954b2708ac1783e7d7273c9099514";
+const HUELLA = "72f818ffe755dc1a79b060a0fea2b8ffd050dd9bf7f06528203cf9704df77803";
 const PAGINAS = [["inicio", "Inicio"], ["nosotros", "Nosotros"], ["lab", "Lab"], ["store", "Store"], ["academy", "Academy"],
   ["soluciones", "Soluciones"], ["digilab", "Digi Lab"], ["pixelab", "Pixelab"], ["proyectos", "Proyectos"], ["contacto", "Contacto"]];
 
@@ -65,14 +65,14 @@ addEventListener("keydown", e => { if (e.key === "Escape" && !caja.hidden) cerra
 function pedirCodigo() {
   if (ss.get("yagrom-panel") === "1") return mostrarPanel();
   cuerpo.innerHTML = `<h2 id="cntT">Acceso privado</h2><form class="cnt-pin"><label for="cntPin">Código</label>
-    <input id="cntPin" type="password" inputmode="numeric" autocomplete="off" maxlength="12"><button class="btn btn-gold" type="submit">Entrar</button>
+    <input id="cntPin" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40"><button class="btn btn-gold" type="submit">Entrar</button>
     <p class="cnt-err" aria-live="polite"></p></form>`;
   caja.hidden = false;
   const f = cuerpo.querySelector("form"), i = f.querySelector("input");
   i.focus();
   f.addEventListener("submit", async e => {
     e.preventDefault();
-    if (await sha("yagrom:" + i.value.trim()) === HUELLA) { ss.set("yagrom-panel", "1"); mostrarPanel(); }
+    if (await sha("yagrom:" + i.value.trim().toLowerCase()) === HUELLA) { ss.set("yagrom-panel", "1"); mostrarPanel(); }
     else { f.querySelector(".cnt-err").textContent = "Código incorrecto."; i.select(); }
   });
 }
